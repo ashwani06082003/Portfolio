@@ -96,7 +96,7 @@ export const portfolioConfig = {
       "Ashwani Dwivedi — Full-Stack & .NET Developer | SaaS, MVC & Next.js",
     description:
       "Portfolio of Ashwani Dwivedi — Full-Stack & .NET Developer building production SaaS platforms, e-commerce systems, and modern web applications with .NET Core, C#, Next.js, React, and SQL.",
-    siteUrl: "https://ashwani-portfolio.vercel.app",
+    siteUrl: "https://ashwani-dwivedi.vercel.app",
   },
 
   socials: [
