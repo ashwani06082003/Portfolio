@@ -72,8 +72,8 @@ export function ExperienceSection() {
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-[#a3a098]">
-            Rapid progression from trainee to full-time developer, shipping
-            production SaaS, e-commerce, and institutional platforms.
+            Shipping production SaaS platforms, e-commerce OMS engines, and
+            custom client portals with measurable database performance gains.
           </p>
         </div>
 

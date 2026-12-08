@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
+import { Download } from "lucide-react";
 import { portfolioConfig } from "@/data/portfolio";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 
@@ -118,9 +119,21 @@ export function AboutSection() {
 
             {/* Professional Interests */}
             <div className="about-reveal mt-10 border-t border-[rgba(244,242,236,0.1)] pt-8">
-              <h3 className="font-[family-name:var(--font-jetbrains)] text-xs uppercase tracking-widest text-[#6e6b64]">
-                Core Focus &amp; Interests
-              </h3>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h3 className="font-[family-name:var(--font-jetbrains)] text-xs uppercase tracking-widest text-[#6e6b64]">
+                  Core Focus &amp; Interests
+                </h3>
+                {portfolioConfig.person.cvUrl && (
+                  <a
+                    href={portfolioConfig.person.cvUrl}
+                    download
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(244,242,236,0.14)] bg-[#111113] px-3 py-1 font-[family-name:var(--font-jetbrains)] text-[11px] text-[#a3a098] transition-colors hover:border-[#c8ff00] hover:text-[#c8ff00]"
+                  >
+                    <Download className="h-3 w-3" />
+                    <span>Resume PDF</span>
+                  </a>
+                )}
+              </div>
               <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {portfolioConfig.person.aboutInterests.map((interest, idx) => (
                   <li

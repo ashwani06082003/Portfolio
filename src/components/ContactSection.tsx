@@ -162,9 +162,9 @@ export function ContactSection() {
           <div className="contact-reveal lg:col-span-5 flex flex-col justify-between gap-8">
             <div>
               <p className="text-base leading-relaxed text-[#a3a098]">
-                Open to full-stack engineering roles, SaaS product builds, and
-                applied AI automation collaborations. Reach out directly or send
-                a message using the form.
+                Available for custom SaaS builds, clinic &amp; agency web
+                platforms, and full-stack .NET or Next.js architecture. Book a
+                15-minute discovery call or send your project brief below.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">

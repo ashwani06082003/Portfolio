@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Download, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { portfolioConfig } from "@/data/portfolio";
 import { useSmoothScroll } from "@/components/SmoothScrollProvider";
 import { MagneticButton } from "@/components/MagneticButton";
@@ -167,27 +167,16 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Right: Download CV + Mobile Trigger */}
+          {/* Right: Book a Call CTA + Mobile Trigger */}
           <div className="flex items-center gap-3">
-            {portfolioConfig.person.cvUrl ? (
-              <MagneticButton
-                href={portfolioConfig.person.cvUrl}
-                download
-                className="hidden sm:inline-flex items-center gap-2 rounded-full border border-[rgba(244,242,236,0.22)] bg-[#111113] px-4 py-2 text-xs font-medium uppercase tracking-wider text-[#f4f2ec] transition-colors hover:border-[#c8ff00] hover:bg-[#c8ff00] hover:text-[#0a0a0b]"
-              >
-                <Download className="h-3.5 w-3.5" />
-                <span>Download CV</span>
-              </MagneticButton>
-            ) : (
-              <MagneticButton
-                href="#contact"
-                onClick={(e) => handleNavClick(e, "#contact")}
-                className="hidden sm:inline-flex items-center gap-2 rounded-full border border-[rgba(244,242,236,0.22)] bg-[#111113] px-4 py-2 text-xs font-medium uppercase tracking-wider text-[#f4f2ec] transition-colors hover:border-[#c8ff00] hover:bg-[#c8ff00] hover:text-[#0a0a0b]"
-              >
-                <Download className="h-3.5 w-3.5" />
-                <span>Request CV</span>
-              </MagneticButton>
-            )}
+            <MagneticButton
+              href="#contact"
+              onClick={(e) => handleNavClick(e, "#contact")}
+              className="hidden sm:inline-flex items-center gap-2 rounded-full border border-[#c8ff00]/60 bg-[#c8ff00] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#0a0a0b] transition-colors hover:bg-[#d8ff4d]"
+            >
+              <span>Book a 15-Min Demo</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </MagneticButton>
 
             <button
               type="button"
@@ -259,25 +248,14 @@ export function Navbar() {
           </div>
 
           <div className="mobile-nav-item flex flex-col gap-4">
-            {portfolioConfig.person.cvUrl ? (
-              <a
-                href={portfolioConfig.person.cvUrl}
-                download
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#c8ff00] px-6 py-3.5 text-sm font-semibold uppercase tracking-wider text-[#0a0a0b]"
-              >
-                <Download className="h-4 w-4" />
-                <span>Download CV</span>
-              </a>
-            ) : (
-              <a
-                href="#contact"
-                onClick={(e) => handleNavClick(e, "#contact")}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#c8ff00] px-6 py-3.5 text-sm font-semibold uppercase tracking-wider text-[#0a0a0b]"
-              >
-                <Download className="h-4 w-4" />
-                <span>Request CV</span>
-              </a>
-            )}
+            <a
+              href="#contact"
+              onClick={(e) => handleNavClick(e, "#contact")}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#c8ff00] px-6 py-3.5 text-sm font-semibold uppercase tracking-wider text-[#0a0a0b]"
+            >
+              <span>Book a 15-Min Demo</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
 
             <div className="flex items-center justify-between text-xs text-[#a3a098]">
               <span>{portfolioConfig.person.location}</span>

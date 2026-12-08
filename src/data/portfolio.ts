@@ -84,7 +84,7 @@ export const portfolioConfig = {
     timezone: "IST (UTC+5:30)",
     availability: {
       available: true,
-      label: "Open to opportunities",
+      label: "Available for Custom Builds",
     },
     email: "bhanuking0786@gmail.com",
     web3formsKey: "6137a9c7-b292-44ac-a7d6-850ee4364194",
@@ -483,17 +483,17 @@ export const portfolioConfig = {
     {
       id: "webdigitronix-exp",
       period: "Dec 2025 – Present",
-      role: "ASP.NET Developer (Trainee → Full-time)",
+      role: "Full-Stack & .NET Engineer",
       organization: "Webdigitronix",
       location: "Lucknow, India",
-      type: "Full-Time",
+      type: "Production Engineering",
       summary:
-        "Progressed from an unpaid training role to a full-time developer within weeks based on delivery, shipping multiple live client portals, e-commerce platforms, and SaaS systems.",
+        "Engineering production web platforms, multi-tenant SaaS command centers, and high-throughput e-commerce OMS systems for agency and business clients.",
       highlights: [
         "Optimized MSSQL stored procedures and ADO.NET queries, reducing database round-trips by ~60%.",
-        "Implemented ASP.NET Identity and Google OAuth authentication across multiple client projects.",
-        "Built and launched production platforms including Edigitronix, Eduluiza, Webdigitronix, and licensed pharmacy & college portals.",
-        "Delivered mobile-responsive Bootstrap 5 UIs and debugged production issues end-to-end using Visual Studio and SSMS.",
+        "Implemented ASP.NET Identity and Google OAuth authentication across multiple live client portals.",
+        "Architected and launched production platforms including Edigitronix, Eduluiza, Webdigitronix, and licensed healthcare & institutional portals.",
+        "Delivered mobile-responsive Bootstrap 5 & Next.js interfaces with end-to-end production reliability.",
       ],
     },
   ] satisfies ExperienceItem[],
