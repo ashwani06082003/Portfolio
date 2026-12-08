@@ -104,7 +104,7 @@ export const portfolioConfig = {
     { label: "GitHub", href: "https://github.com/ashwani06082003" },
     {
       label: "LinkedIn",
-      href: "https://linkedin.com/in/ashwani-dwivedi-203145379",
+      href: "https://www.linkedin.com/in/ashwani-dwivedi-dev",
     },
   ],
 
