@@ -1,0 +1,294 @@
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Check, Copy, Send } from "lucide-react";
+import { portfolioConfig } from "@/data/portfolio";
+import { gsap, prefersReducedMotion } from "@/lib/gsap";
+import { MagneticButton } from "@/components/MagneticButton";
+
+export function ContactSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [copied, setCopied] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".contact-headline-line",
+        { yPercent: 110, opacity: 0 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: 0.9,
+          stagger: 0.1,
+          ease: "power4.out",
+          scrollTrigger: {
+            trigger: section,
+            start: "top 92%",
+            once: true,
+          },
+        }
+      );
+
+      gsap.fromTo(
+        ".contact-reveal",
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.75,
+          stagger: 0.08,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: section,
+            start: "top 92%",
+            once: true,
+          },
+        }
+      );
+    }, section);
+
+    return () => ctx.revert();
+  }, []);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(portfolioConfig.person.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      window.location.href = `mailto:${portfolioConfig.person.email}`;
+    }
+  };
+
+  const mailtoHref = `mailto:${portfolioConfig.person.email}?subject=${encodeURIComponent(
+    `Portfolio Inquiry from ${formData.name || "Visitor"}`
+  )}&body=${encodeURIComponent(
+    `${formData.message}\n\nFrom: ${formData.name} (${formData.email})`
+  )}`;
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+      return;
+    }
+    setSubmitted(true);
+    window.location.href = mailtoHref;
+  };
+
+  return (
+    <section
+      id="contact"
+      ref={sectionRef}
+      className="relative border-t border-[rgba(244,242,236,0.1)] py-24 lg:py-36 overflow-hidden"
+    >
+      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+        <p className="font-[family-name:var(--font-jetbrains)] text-xs uppercase tracking-widest text-[#c8ff00]">
+          07 // CONTACT
+        </p>
+
+        {/* Large Closing Typography */}
+        <h2 className="mt-5 font-[family-name:var(--font-syne)] text-[clamp(2.4rem,6vw,5.2rem)] font-bold leading-[1.02] tracking-[-0.03em] text-[#f4f2ec]">
+          <span className="split-line-mask">
+            <span className="contact-headline-line block">
+              Let&apos;s build something
+            </span>
+          </span>
+          <span className="split-line-mask">
+            <span className="contact-headline-line block text-[#c8ff00]">
+              purposeful together.
+            </span>
+          </span>
+        </h2>
+
+        <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Left: Direct Email CTA & Socials */}
+          <div className="contact-reveal lg:col-span-5 flex flex-col justify-between gap-8">
+            <div>
+              <p className="text-base leading-relaxed text-[#a3a098]">
+                Open to full-stack engineering roles, SaaS product builds, and
+                applied AI automation collaborations. Reach out directly or send
+                a message using the form.
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <MagneticButton
+                  href={`mailto:${portfolioConfig.person.email}`}
+                  className="gap-2 rounded-full bg-[#c8ff00] px-6 py-3.5 text-sm font-semibold text-[#0a0a0b] hover:bg-[#d8ff4d]"
+                >
+                  <span>{portfolioConfig.person.email}</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </MagneticButton>
+
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address"
+                  className="inline-flex items-center gap-2 rounded-full border border-[rgba(244,242,236,0.18)] bg-[#111113] px-5 py-3.5 text-xs font-medium text-[#f4f2ec] transition-colors hover:border-[#c8ff00]"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-[#c8ff00]" />
+                      <span className="text-[#c8ff00]">Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" />
+                      <span>Copy Email</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+
+            <div className="border-t border-[rgba(244,242,236,0.1)] pt-6">
+              <p className="font-[family-name:var(--font-jetbrains)] text-[11px] uppercase tracking-widest text-[#6e6b64]">
+                Social Profiles
+              </p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                {portfolioConfig.socials.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(244,242,236,0.12)] bg-[#111113] px-4 py-2 text-xs font-medium text-[#f4f2ec] transition-colors hover:border-[#c8ff00] hover:text-[#c8ff00]"
+                  >
+                    <span>{social.label}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Contact Form */}
+          <div className="contact-reveal lg:col-span-7">
+            <div className="rounded-2xl border border-[rgba(244,242,236,0.12)] bg-[#111113] p-6 sm:p-8">
+              {submitted ? (
+                <div className="flex flex-col items-start gap-4 py-8">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#c8ff00]/15 text-[#c8ff00]">
+                    <Check className="h-5 w-5" />
+                  </span>
+                  <h3 className="font-[family-name:var(--font-syne)] text-2xl font-bold text-[#f4f2ec]">
+                    Email draft ready
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[#a3a098]">
+                    Thanks, {formData.name}. Your default email client should open
+                    with your message pre-filled. If it didn&apos;t open
+                    automatically, use the button below or copy the email
+                    address directly.
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-3">
+                    <a
+                      href={mailtoHref}
+                      className="inline-flex items-center gap-2 rounded-full bg-[#c8ff00] px-5 py-2.5 text-xs font-semibold text-[#0a0a0b]"
+                    >
+                      <span>Open in Email Client</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSubmitted(false);
+                        setFormData({ name: "", email: "", message: "" });
+                      }}
+                      className="rounded-full border border-[rgba(244,242,236,0.16)] px-5 py-2.5 text-xs font-medium text-[#a3a098] hover:text-[#f4f2ec]"
+                    >
+                      Send Another
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="contact-name"
+                        className="block font-[family-name:var(--font-jetbrains)] text-[11px] uppercase tracking-wider text-[#a3a098]"
+                      >
+                        Your Name
+                      </label>
+                      <input
+                        id="contact-name"
+                        type="text"
+                        required
+                        value={formData.name}
+                        onChange={(e) =>
+                          setFormData({ ...formData, name: e.target.value })
+                        }
+                        placeholder="Jane Doe"
+                        className="mt-2 w-full rounded-xl border border-[rgba(244,242,236,0.14)] bg-[#0a0a0b] px-4 py-3 text-sm text-[#f4f2ec] placeholder:text-[#6e6b64] focus:border-[#c8ff00] focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="contact-email"
+                        className="block font-[family-name:var(--font-jetbrains)] text-[11px] uppercase tracking-wider text-[#a3a098]"
+                      >
+                        Email Address
+                      </label>
+                      <input
+                        id="contact-email"
+                        type="email"
+                        required
+                        value={formData.email}
+                        onChange={(e) =>
+                          setFormData({ ...formData, email: e.target.value })
+                        }
+                        placeholder="jane@company.com"
+                        className="mt-2 w-full rounded-xl border border-[rgba(244,242,236,0.14)] bg-[#0a0a0b] px-4 py-3 text-sm text-[#f4f2ec] placeholder:text-[#6e6b64] focus:border-[#c8ff00] focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-message"
+                      className="block font-[family-name:var(--font-jetbrains)] text-[11px] uppercase tracking-wider text-[#a3a098]"
+                    >
+                      Project or Inquiry Details
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      rows={4}
+                      required
+                      value={formData.message}
+                      onChange={(e) =>
+                        setFormData({ ...formData, message: e.target.value })
+                      }
+                      placeholder="Tell me about what you are building, timeline, or role..."
+                      className="mt-2 w-full resize-none rounded-xl border border-[rgba(244,242,236,0.14)] bg-[#0a0a0b] px-4 py-3 text-sm text-[#f4f2ec] placeholder:text-[#6e6b64] focus:border-[#c8ff00] focus:outline-none"
+                    />
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <span className="font-[family-name:var(--font-jetbrains)] text-[11px] text-[#6e6b64]">
+                      Opens your email client with a pre-filled draft
+                    </span>
+
+                    <MagneticButton
+                      type="submit"
+                      className="gap-2 rounded-full bg-[#f4f2ec] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#0a0a0b] transition-colors hover:bg-[#c8ff00]"
+                    >
+                      <span>Compose Email</span>
+                      <Send className="h-3.5 w-3.5" />
+                    </MagneticButton>
+                  </div>
+                </form>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
