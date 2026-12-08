@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Check, Copy, Send } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Loader2, Send } from "lucide-react";
 import { portfolioConfig } from "@/data/portfolio";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { MagneticButton } from "@/components/MagneticButton";
@@ -9,11 +9,15 @@ import { MagneticButton } from "@/components/MagneticButton";
 export function ContactSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<
+    "idle" | "submitting" | "success" | "error"
+  >("idle");
+  const [errorMessage, setErrorMessage] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     message: "",
+    botcheck: "",
   });
 
   useEffect(() => {
@@ -75,13 +79,57 @@ export function ContactSection() {
     `${formData.message}\n\nFrom: ${formData.name} (${formData.email})`
   )}`;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+    if (
+      !formData.name.trim() ||
+      !formData.email.trim() ||
+      !formData.message.trim()
+    ) {
       return;
     }
-    setSubmitted(true);
-    window.location.href = mailtoHref;
+
+    if (formData.botcheck) return;
+
+    setStatus("submitting");
+    setErrorMessage("");
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: portfolioConfig.person.web3formsKey,
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          subject: `Portfolio Inquiry from ${formData.name}`,
+          from_name: `${portfolioConfig.person.fullName} Portfolio`,
+        }),
+      });
+
+      const result = (await response.json()) as {
+        success?: boolean;
+        message?: string;
+      };
+
+      if (response.ok && result.success) {
+        setStatus("success");
+      } else {
+        setStatus("error");
+        setErrorMessage(
+          result.message || "Could not send message. Please try again."
+        );
+      }
+    } catch {
+      setStatus("error");
+      setErrorMessage(
+        "Network error while sending. You can email directly below."
+      );
+    }
   };
 
   return (
@@ -170,45 +218,56 @@ export function ContactSection() {
             </div>
           </div>
 
-          {/* Right: Contact Form */}
+          {/* Right: Contact Form (Web3Forms Direct Delivery) */}
           <div className="contact-reveal lg:col-span-7">
             <div className="rounded-2xl border border-[rgba(244,242,236,0.12)] bg-[#111113] p-6 sm:p-8">
-              {submitted ? (
+              {status === "success" ? (
                 <div className="flex flex-col items-start gap-4 py-8">
                   <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#c8ff00]/15 text-[#c8ff00]">
                     <Check className="h-5 w-5" />
                   </span>
                   <h3 className="font-[family-name:var(--font-syne)] text-2xl font-bold text-[#f4f2ec]">
-                    Email draft ready
+                    Message sent!
                   </h3>
                   <p className="text-sm leading-relaxed text-[#a3a098]">
-                    Thanks, {formData.name}. Your default email client should open
-                    with your message pre-filled. If it didn&apos;t open
-                    automatically, use the button below or copy the email
-                    address directly.
+                    Thanks, {formData.name}. Your inquiry has been delivered
+                    directly to {portfolioConfig.person.email}. I&apos;ll get
+                    back to you soon.
                   </p>
-                  <div className="mt-2 flex flex-wrap gap-3">
-                    <a
-                      href={mailtoHref}
-                      className="inline-flex items-center gap-2 rounded-full bg-[#c8ff00] px-5 py-2.5 text-xs font-semibold text-[#0a0a0b]"
-                    >
-                      <span>Open in Email Client</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSubmitted(false);
-                        setFormData({ name: "", email: "", message: "" });
-                      }}
-                      className="rounded-full border border-[rgba(244,242,236,0.16)] px-5 py-2.5 text-xs font-medium text-[#a3a098] hover:text-[#f4f2ec]"
-                    >
-                      Send Another
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setStatus("idle");
+                      setFormData({
+                        name: "",
+                        email: "",
+                        message: "",
+                        botcheck: "",
+                      });
+                    }}
+                    className="mt-2 rounded-full border border-[rgba(244,242,236,0.16)] px-5 py-2.5 text-xs font-medium text-[#f4f2ec] hover:border-[#c8ff00] hover:text-[#c8ff00] transition-colors"
+                  >
+                    Send Another Message
+                  </button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
+                  {/* Hidden honeypot spam filter */}
+                  <input
+                    type="checkbox"
+                    name="botcheck"
+                    checked={Boolean(formData.botcheck)}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        botcheck: e.target.checked ? "1" : "",
+                      })
+                    }
+                    className="hidden"
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
+
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
                       <label
@@ -270,17 +329,39 @@ export function ContactSection() {
                     />
                   </div>
 
+                  {status === "error" && (
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-xs text-red-300">
+                      <span>{errorMessage}</span>
+                      <a
+                        href={mailtoHref}
+                        className="underline hover:text-[#c8ff00]"
+                      >
+                        Email directly
+                      </a>
+                    </div>
+                  )}
+
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                     <span className="font-[family-name:var(--font-jetbrains)] text-[11px] text-[#6e6b64]">
-                      Opens your email client with a pre-filled draft
+                      Delivered directly to {portfolioConfig.person.email}
                     </span>
 
                     <MagneticButton
                       type="submit"
-                      className="gap-2 rounded-full bg-[#f4f2ec] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#0a0a0b] transition-colors hover:bg-[#c8ff00]"
+                      disabled={status === "submitting"}
+                      className="gap-2 rounded-full bg-[#f4f2ec] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#0a0a0b] transition-colors hover:bg-[#c8ff00] disabled:opacity-60"
                     >
-                      <span>Compose Email</span>
-                      <Send className="h-3.5 w-3.5" />
+                      {status === "submitting" ? (
+                        <>
+                          <span>Sending...</span>
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        </>
+                      ) : (
+                        <>
+                          <span>Send Message</span>
+                          <Send className="h-3.5 w-3.5" />
+                        </>
+                      )}
                     </MagneticButton>
                   </div>
                 </form>

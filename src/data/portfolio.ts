@@ -87,6 +87,7 @@ export const portfolioConfig = {
       label: "Open to opportunities",
     },
     email: "bhanuking0786@gmail.com",
+    web3formsKey: "6137a9c7-b292-44ac-a7d6-850ee4364194",
     cvUrl: "/cv/Ashwani_Dwivedi_Resume.pdf",
     portraitImage: "/images/portrait.jpg",
   },
