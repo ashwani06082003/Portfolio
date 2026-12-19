@@ -126,7 +126,7 @@ export function Navbar() {
             </a>
 
             {portfolioConfig.person.availability.available && (
-              <div className="hidden sm:inline-flex items-center gap-2 rounded-full border border-[rgba(244,242,236,0.12)] bg-[#111113]/90 px-3 py-1">
+              <div className="hidden sm:inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-[rgba(244,242,236,0.12)] bg-[#111113]/90 px-3 py-1">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#c8ff00] opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-[#c8ff00]" />
@@ -141,7 +141,7 @@ export function Navbar() {
           {/* Center/Right: Desktop Navigation with Scroll-Synced Active Indicator */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden md:flex items-center gap-7 lg:gap-9"
+            className="hidden lg:flex items-center gap-7 xl:gap-9"
           >
             {portfolioConfig.navLinks.map((link) => {
               const isActive = activeHref === link.href;
@@ -172,7 +172,7 @@ export function Navbar() {
             <MagneticButton
               href="#contact"
               onClick={(e) => handleNavClick(e, "#contact")}
-              className="hidden sm:inline-flex items-center gap-2 rounded-full border border-[#c8ff00]/60 bg-[#c8ff00] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#0a0a0b] transition-colors hover:bg-[#d8ff4d]"
+              className="hidden sm:inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-[#c8ff00]/60 bg-[#c8ff00] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#0a0a0b] transition-colors hover:bg-[#d8ff4d]"
             >
               <span>Book a 15-Min Demo</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -183,7 +183,7 @@ export function Navbar() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
-              className="inline-flex md:hidden h-10 w-10 items-center justify-center rounded-full border border-[rgba(244,242,236,0.16)] bg-[#111113] text-[#f4f2ec] transition-colors hover:border-[#c8ff00]"
+              className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-full border border-[rgba(244,242,236,0.16)] bg-[#111113] text-[#f4f2ec] transition-colors hover:border-[#c8ff00]"
             >
               {mobileOpen ? (
                 <X className="h-5 w-5" />
@@ -214,7 +214,7 @@ export function Navbar() {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation"
-          className="fixed inset-0 z-40 flex flex-col justify-between bg-[#0a0a0b]/98 backdrop-blur-lg px-6 pt-24 pb-10 md:hidden"
+          className="fixed inset-0 z-40 flex flex-col justify-between bg-[#0a0a0b]/98 backdrop-blur-lg px-6 pt-24 pb-10 lg:hidden"
         >
           <div className="flex flex-col gap-5">
             {portfolioConfig.person.availability.available && (

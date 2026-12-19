@@ -560,7 +560,7 @@ export function SelectedWorkSection() {
           aria-modal="true"
           aria-label={`${modalProject.title} preview`}
           onClick={() => setModalState(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0a0a0b]/92 backdrop-blur-md p-4 sm:p-8"
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-[#0a0a0b]/92 backdrop-blur-md p-4 sm:p-8"
         >
           <div
             onClick={(e) => e.stopPropagation()}
