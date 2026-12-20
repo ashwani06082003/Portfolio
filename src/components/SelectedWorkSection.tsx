@@ -351,6 +351,25 @@ export function SelectedWorkSection() {
       className="relative border-t border-[rgba(244,242,236,0.1)] py-24 lg:py-32"
     >
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+        {/* Services / What I Build Strip */}
+        <div className="work-header-reveal mb-14 rounded-2xl border border-[rgba(244,242,236,0.12)] bg-[#111113]/85 px-5 py-4 sm:px-6 sm:py-5">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+            <span className="shrink-0 font-[family-name:var(--font-jetbrains)] text-[11px] uppercase tracking-widest text-[#c8ff00]">
+              Services // What I Build
+            </span>
+            <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-2 text-sm text-[#f4f2ec]">
+              <span className="inline-flex items-center gap-2">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#c8ff00]" />
+                Clinic &amp; Consultant Slot-Booking + Patient/Student CRM ($0/mo SaaS fees)
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#c8ff00]" />
+                White-Label ASP.NET Core + SQL Builds for Marketing Agencies (5–7 day delivery)
+              </span>
+            </div>
+          </div>
+        </div>
+
         {/* Section Header */}
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>

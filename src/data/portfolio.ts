@@ -65,11 +65,12 @@ export const portfolioConfig = {
     brandMark: "AD.",
     role: "Full-Stack & .NET Developer",
     headline: [
-      "You Think.",
-      "I Build.",
+      "Custom Live Slot-Booking &",
+      "Zero-Fee Business CRMs —",
+      "Shipped in 5–7 Days",
     ],
     tagline:
-      "Full-Stack Developer specializing in .NET Core (4.8–10), ASP.NET MVC, Next.js, React, and SQL Server / PostgreSQL — building production SaaS platforms, e-commerce engines, and custom admin systems.",
+      "I build custom-branded ASP.NET Core + SQL Server booking engines and UTM lead CRMs for Clinics, Immigration/Study Consultants, and Paid-Ads Marketing Agencies — replacing $100+/mo SaaS bloat.",
     aboutIntro:
       "I enjoy working across the entire software lifecycle — from responsive React, Next.js, Tailwind CSS, and Bootstrap 5 interfaces to resilient ASP.NET Core MVC backends, ADO.NET / SQL Server stored procedures, and multi-tenant SaaS architectures.",
     aboutPhilosophy:

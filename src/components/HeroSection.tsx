@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { ArrowDownRight, MapPin } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { portfolioConfig } from "@/data/portfolio";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { useSmoothScroll } from "@/components/SmoothScrollProvider";
@@ -96,7 +96,7 @@ export function HeroSection() {
             </div>
 
             {/* Expressive Split-Text Headline */}
-            <h1 className="mt-6 font-[family-name:var(--font-syne)] text-[clamp(3.25rem,7vw,6.25rem)] font-bold leading-[0.96] tracking-[-0.035em] text-[#f4f2ec]">
+            <h1 className="mt-6 font-[family-name:var(--font-syne)] text-[clamp(2.15rem,4vw,3.75rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[#f4f2ec]">
               {portfolioConfig.person.headline.map((line, idx) => (
                 <span key={idx} className="split-line-mask">
                   <span
@@ -123,15 +123,13 @@ export function HeroSection() {
               className="hero-fade-up mt-8 flex flex-wrap items-center gap-4"
             >
               <MagneticButton
-                href="#work"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollTo("#work");
-                }}
+                href="https://eduluiza.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group gap-2.5 rounded-full bg-[#c8ff00] px-7 py-3.5 text-sm font-semibold tracking-wide text-[#0a0a0b] transition-colors hover:bg-[#d8ff4d]"
               >
-                <span>View Selected Work</span>
-                <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+                <span>Try Live CRM Demo</span>
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </MagneticButton>
 
               <MagneticButton
@@ -142,7 +140,7 @@ export function HeroSection() {
                 }}
                 className="gap-2 rounded-full border border-[rgba(244,242,236,0.2)] bg-[#111113] px-7 py-3.5 text-sm font-medium text-[#f4f2ec] transition-colors hover:border-[#f4f2ec]"
               >
-                <span>Get in Touch</span>
+                <span>Book a 15-Min Build Call</span>
               </MagneticButton>
             </div>
 
