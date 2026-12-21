@@ -7,16 +7,6 @@ import { portfolioConfig } from "@/data/portfolio";
 import { useSmoothScroll } from "@/components/SmoothScrollProvider";
 import { ActionButton } from "@/components/ActionButton";
 
-const CORE_FOCUS = [
-  "ASP.NET Core",
-  "ASP.NET MVC",
-  "C#",
-  ".NET Framework 4.8",
-  "SQL Server",
-  "Next.js",
-  "Multi-Tenant SaaS",
-];
-
 export function HeroSection() {
   const { scrollTo } = useSmoothScroll();
 
@@ -98,25 +88,6 @@ export function HeroSection() {
               </figcaption>
             </figure>
           </div>
-        </div>
-
-        {/* Restrained Technical Focus Strip */}
-        <div className="mt-12 border-t border-[var(--border-subtle)] pt-6">
-          <p className="flex flex-wrap items-center gap-x-3 gap-y-2 font-[family-name:var(--font-jetbrains)] text-xs text-[var(--text-secondary)]">
-            <span className="uppercase tracking-wider text-[var(--text-muted)] mr-1">
-              Core stack:
-            </span>
-            {CORE_FOCUS.map((tech, idx) => (
-              <span key={tech} className="inline-flex items-center gap-3">
-                <span>{tech}</span>
-                {idx < CORE_FOCUS.length - 1 && (
-                  <span aria-hidden="true" className="text-[var(--border-strong)]">
-                    /
-                  </span>
-                )}
-              </span>
-            ))}
-          </p>
         </div>
       </div>
     </section>
