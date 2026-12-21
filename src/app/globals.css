@@ -1,9 +1,13 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --bg-primary: #f6f4ee;
   --bg-elevated: #ffffff;
   --bg-subtle: #efece4;
+  --bg-frame: #f2f0ea;
+  --chrome-dot: #cfc9bc;
   --text-primary: #111111;
   --text-secondary: #696963;
   --text-muted: #54544f;
@@ -13,6 +17,23 @@
   --on-accent: #ffffff;
   --border-subtle: #dcd8ce;
   --border-strong: #c6c0b4;
+}
+
+html.dark {
+  --bg-primary: #121210;
+  --bg-elevated: #1a1a17;
+  --bg-subtle: #23231f;
+  --bg-frame: #161613;
+  --chrome-dot: #4a4a42;
+  --text-primary: #f3f1eb;
+  --text-secondary: #b5b2a8;
+  --text-muted: #9a968c;
+  --accent: #6ea898;
+  --accent-hover: #83baa9;
+  --accent-soft: rgba(110, 168, 152, 0.14);
+  --on-accent: #0f1412;
+  --border-subtle: #2c2c27;
+  --border-strong: #3e3e37;
 }
 
 @theme inline {
@@ -55,6 +76,7 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 220ms ease, color 220ms ease;
 }
 
 ::selection {
@@ -73,7 +95,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c6c0b4;
+  background: var(--border-strong);
   border-radius: 9999px;
 }
 

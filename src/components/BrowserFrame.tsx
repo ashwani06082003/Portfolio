@@ -54,9 +54,9 @@ export function BrowserFrame({
       {/* Proportional Browser Chrome */}
       <div className="flex h-9 shrink-0 items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5">
         <div className="flex items-center gap-1.5" aria-hidden="true">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#cfc9bc]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#cfc9bc]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#cfc9bc]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[var(--chrome-dot)]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[var(--chrome-dot)]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[var(--chrome-dot)]" />
         </div>
 
         <span className="max-w-[60%] truncate font-[family-name:var(--font-jetbrains)] text-[11px] text-[var(--text-muted)]">
@@ -76,7 +76,7 @@ export function BrowserFrame({
       <div
         className={`relative w-full overflow-hidden ${
           hasImage ? aspectClass : "min-h-[168px]"
-        } ${darkSurface && hasImage ? "bg-[#0d1117]" : "bg-[#f2f0ea]"}`}
+        } ${darkSurface && hasImage ? "bg-[#0d1117]" : "bg-[var(--bg-frame)]"}`}
       >
         {hasImage ? (
           <>

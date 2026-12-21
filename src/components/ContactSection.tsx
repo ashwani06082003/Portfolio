@@ -278,7 +278,7 @@ export function ContactSection() {
                   </div>
 
                   {status === "error" && (
-                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-red-300 bg-red-50 px-4 py-2.5 text-xs text-red-800">
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-red-300 bg-red-50 px-4 py-2.5 text-xs text-red-800 dark:border-red-800/60 dark:bg-red-950/40 dark:text-red-200">
                       <span>{errorMessage}</span>
                       <a
                         href={mailtoHref}

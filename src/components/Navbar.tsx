@@ -5,6 +5,7 @@ import { ArrowUpRight, Download, Menu, X } from "lucide-react";
 import { portfolioConfig } from "@/data/portfolio";
 import { useSmoothScroll } from "@/components/SmoothScrollProvider";
 import { ActionButton } from "@/components/ActionButton";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export function Navbar() {
   const { scrollTo, subscribeScroll } = useSmoothScroll();
@@ -118,8 +119,10 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Right: Resume CTA (strictly hidden below 640px) + Mobile Trigger */}
-          <div className="flex items-center gap-3">
+          {/* Right: Theme Toggle + Resume CTA (Resume hidden below 640px) + Mobile Trigger */}
+          <div className="flex items-center gap-2 sm:gap-2.5">
+            <ThemeToggle />
+
             <ActionButton
               href={portfolioConfig.person.cvUrl}
               download
@@ -134,7 +137,7 @@ export function Navbar() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
-              className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
+              className="inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
             >
               {mobileOpen ? (
                 <X className="h-5 w-5" />
