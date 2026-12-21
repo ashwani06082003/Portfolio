@@ -77,7 +77,7 @@ export function ProjectsSection() {
     <section
       id="work"
       aria-labelledby="selected-work-heading"
-      className="border-t border-[var(--border-subtle)] py-20 lg:py-24"
+      className="scroll-mt-20 border-t border-[var(--border-subtle)] py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10">
         {/* Unified Section Header & Filter Bar */}
@@ -151,8 +151,8 @@ export function ProjectsSection() {
             id="additional-projects"
             className={
               flagships.length > 0
-                ? "mt-20 border-t border-[var(--border-subtle)] pt-16 lg:mt-24 lg:pt-20"
-                : "mt-12"
+                ? "scroll-mt-20 mt-20 border-t border-[var(--border-subtle)] pt-16 lg:mt-24 lg:pt-20"
+                : "scroll-mt-20 mt-12"
             }
           >
             <div className="mb-10 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">

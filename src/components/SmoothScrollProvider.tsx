@@ -154,8 +154,8 @@ export function SmoothScrollProvider({
 
     if (lenisRef.current) {
       lenisRef.current.scrollTo(target, {
-        offset: -72,
-        duration: 1.05,
+        offset: -88,
+        duration: 1.0,
         onComplete: () => revealVisibleSections(selector),
       });
       setTimeout(() => revealVisibleSections(selector), 350);

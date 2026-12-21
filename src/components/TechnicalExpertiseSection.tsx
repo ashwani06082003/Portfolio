@@ -14,7 +14,7 @@ export function TechnicalExpertiseSection() {
     <section
       id="expertise"
       aria-labelledby="expertise-heading"
-      className="border-t border-[var(--border-subtle)] py-20 lg:py-24"
+      className="scroll-mt-20 border-t border-[var(--border-subtle)] py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">

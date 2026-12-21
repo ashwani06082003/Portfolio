@@ -72,11 +72,11 @@ export function BrowserFrame({
         )}
       </div>
 
-      {/* Screenshot Viewport */}
+      {/* Screenshot Viewport (compact height when placeholder is shown) */}
       <div
-        className={`relative w-full overflow-hidden ${aspectClass} ${
-          darkSurface ? "bg-[#0d1117]" : "bg-[#f2f0ea]"
-        }`}
+        className={`relative w-full overflow-hidden ${
+          hasImage ? aspectClass : "min-h-[168px]"
+        } ${darkSurface && hasImage ? "bg-[#0d1117]" : "bg-[#f2f0ea]"}`}
       >
         {hasImage ? (
           <>
@@ -108,17 +108,22 @@ export function BrowserFrame({
             )}
           </>
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center px-6 text-center">
-            <span className="font-[family-name:var(--font-jetbrains)] text-[11px] uppercase tracking-[0.08em] text-[var(--accent)]">
-              Screenshot withheld for privacy
+          <div className="flex flex-col gap-1.5 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-7">
+            <div className="min-w-0">
+              <span className="font-[family-name:var(--font-jetbrains)] text-[11px] uppercase tracking-[0.08em] text-[var(--accent)]">
+                Screenshot withheld for privacy
+              </span>
+              <p className="mt-1 font-[family-name:var(--font-manrope)] text-base sm:text-lg font-semibold text-[var(--text-primary)]">
+                {placeholderTitle ?? alt}
+              </p>
+              <p className="mt-1 max-w-2xl text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
+                {placeholderNote ??
+                  "Clean 1440×900 demo capture pending replacement. No artificial or redacted mockups are shown."}
+              </p>
+            </div>
+            <span className="shrink-0 self-start rounded border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2.5 py-1 font-[family-name:var(--font-jetbrains)] text-[11px] text-[var(--text-muted)] sm:self-center">
+              1440×900 pending
             </span>
-            <p className="mt-2 font-[family-name:var(--font-manrope)] text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
-              {placeholderTitle ?? alt}
-            </p>
-            <p className="mt-2 max-w-md text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
-              {placeholderNote ??
-                "Clean 1440×900 demo capture pending replacement. No artificial or redacted mockups are shown."}
-            </p>
           </div>
         )}
       </div>
