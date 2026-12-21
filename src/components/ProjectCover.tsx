@@ -19,40 +19,34 @@ export function ProjectCover({
 
   return (
     <div
-      data-cursor="INSPECT"
       onClick={onExpand}
-      className="flex h-full w-full flex-col overflow-hidden bg-[#151518] cursor-pointer"
+      className="flex h-full w-full flex-col overflow-hidden bg-[var(--bg-elevated)] cursor-pointer"
     >
-      {/* Sleek Studio Browser Chrome */}
-      <div className="flex h-7 shrink-0 items-center justify-between border-b border-[rgba(244,242,236,0.08)] bg-[#18181c] px-3.5">
-        <div className="flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-[rgba(244,242,236,0.2)]" />
-          <span className="h-2 w-2 rounded-full bg-[rgba(244,242,236,0.2)]" />
-          <span className="h-2 w-2 rounded-full bg-[rgba(244,242,236,0.2)]" />
+      {/* Clean Light Browser Chrome */}
+      <div className="flex h-8 shrink-0 items-center justify-between border-b border-[var(--border-subtle)] bg-[#f2efe8] px-3.5">
+        <div className="flex items-center gap-1.5" aria-hidden="true">
+          <span className="h-2 w-2 rounded-full bg-[#d6d0c4]" />
+          <span className="h-2 w-2 rounded-full bg-[#d6d0c4]" />
+          <span className="h-2 w-2 rounded-full bg-[#d6d0c4]" />
         </div>
 
-        <span className="font-[family-name:var(--font-jetbrains)] text-[10px] tracking-wide text-[#a3a098] truncate max-w-[60%]">
+        <span className="font-[family-name:var(--font-jetbrains)] text-[10px] tracking-wide text-[var(--text-secondary)] truncate max-w-[60%]">
           {displayDomain}
         </span>
 
-        <span className="font-[family-name:var(--font-jetbrains)] text-[9px] uppercase tracking-widest text-[#c8ff00]">
+        <span className="text-[10px] font-medium uppercase tracking-wider text-[var(--accent)]">
           {project.accentLabel}
         </span>
       </div>
 
       {/* Framed Viewport */}
-      <div className="relative flex-1 overflow-hidden bg-[#0e0e11]">
+      <div className="relative flex-1 overflow-hidden bg-[var(--bg-surface)]">
         <Image
           src={src}
           alt={`${project.title} — ${project.subtitle}`}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
-          className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
-        />
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0a0a0b]/50 via-transparent to-transparent"
+          className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
         />
 
         {onExpand && (
@@ -63,7 +57,7 @@ export function ProjectCover({
               onExpand();
             }}
             aria-label={`Preview ${project.title} screenshot`}
-            className="absolute right-3 bottom-3 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[rgba(244,242,236,0.22)] bg-[#0a0a0b]/85 backdrop-blur-sm text-[#f4f2ec] transition-all hover:border-[#c8ff00] hover:text-[#c8ff00]"
+            className="absolute right-3 bottom-3 inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-elevated)]/92 backdrop-blur-sm text-[var(--text-primary)] shadow-sm transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
           >
             <Maximize2 className="h-3.5 w-3.5" />
           </button>

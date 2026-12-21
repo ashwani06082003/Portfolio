@@ -16,32 +16,17 @@ export function AboutSection() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ".about-reveal",
-        { y: 24, opacity: 0 },
+        { y: 18, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.75,
-          stagger: 0.08,
+          duration: 0.65,
+          stagger: 0.06,
           ease: "power3.out",
+          clearProps: "transform",
           scrollTrigger: {
             trigger: section,
-            start: "top 92%",
-            once: true,
-          },
-        }
-      );
-
-      gsap.fromTo(
-        ".about-portrait-frame",
-        { clipPath: "inset(10% 0% 10% 0%)", opacity: 0.5 },
-        {
-          clipPath: "inset(0% 0% 0% 0%)",
-          opacity: 1,
-          duration: 0.95,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: ".about-portrait-frame",
-            start: "top 92%",
+            start: "top 90%",
             once: true,
           },
         }
@@ -55,19 +40,19 @@ export function AboutSection() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative border-t border-[rgba(244,242,236,0.1)] py-24 lg:py-32"
+      className="relative border-t border-[var(--border-subtle)] py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-start">
-          {/* Left: Seamless Portrait Composition */}
+          {/* Left: Clean Framed Studio Portrait (no vignette bleed on light paper) */}
           <div className="lg:col-span-5">
-            <p className="about-reveal font-[family-name:var(--font-jetbrains)] text-xs uppercase tracking-widest text-[#c8ff00]">
-              02 // ABOUT ME
+            <p className="about-reveal text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
+              About
             </p>
 
-            <div className="about-portrait-frame relative mt-6 aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[#0a0a0b]">
-              {portfolioConfig.person.portraitImage ? (
-                <>
+            <figure className="about-reveal mt-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2.5 shadow-[0_12px_36px_-22px_rgba(17,17,17,0.18)]">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-[#0c0c0c]">
+                {portfolioConfig.person.portraitImage ? (
                   <Image
                     src={portfolioConfig.person.portraitImage}
                     alt={portfolioConfig.person.fullName}
@@ -75,72 +60,64 @@ export function AboutSection() {
                     sizes="(max-width: 1024px) 100vw, 40vw"
                     className="object-cover object-top"
                   />
-                  {/* Soft vignette to blend pure black portrait seamlessly into #0a0a0b */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0"
-                    style={{
-                      background:
-                        "radial-gradient(circle at 50% 42%, transparent 52%, #0a0a0b 100%), linear-gradient(to top, #0a0a0b 0%, transparent 28%)",
-                    }}
-                  />
-                  <div className="pointer-events-none absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-xl border border-[rgba(244,242,236,0.1)] bg-[#0a0a0b]/80 backdrop-blur-sm px-4 py-2.5 font-[family-name:var(--font-jetbrains)] text-[11px] text-[#a3a098]">
-                    <span className="text-[#f4f2ec]">
-                      {portfolioConfig.person.fullName}
-                    </span>
-                    <span className="text-[#c8ff00]">
-                      {portfolioConfig.person.location}
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center">
+                    <span className="font-[family-name:var(--font-instrument-serif)] text-5xl text-[var(--bg-primary)]">
+                      {portfolioConfig.person.brandMark}
                     </span>
                   </div>
-                </>
-              ) : (
-                <div className="relative flex h-full w-full flex-col justify-between rounded-2xl border border-[rgba(244,242,236,0.12)] bg-[#111113] p-7">
-                  <span className="font-[family-name:var(--font-syne)] text-3xl font-bold text-[#c8ff00]">
-                    {portfolioConfig.person.brandMark}
-                  </span>
-                </div>
-              )}
-            </div>
+                )}
+              </div>
+              <figcaption className="flex items-center justify-between px-2 pt-3 pb-1 text-xs">
+                <span className="font-medium text-[var(--text-primary)]">
+                  {portfolioConfig.person.fullName}
+                </span>
+                <span className="text-[var(--text-muted)]">
+                  {portfolioConfig.person.location}
+                </span>
+              </figcaption>
+            </figure>
           </div>
 
-          {/* Right: Editorial Narrative & Philosophy */}
+          {/* Right: Editorial Narrative */}
           <div className="lg:col-span-7 lg:pt-8">
-            <h2 className="about-reveal font-[family-name:var(--font-syne)] text-3xl sm:text-5xl font-bold leading-[1.08] tracking-tight text-[#f4f2ec]">
-              Building cohesive systems from interface to infrastructure.
+            <h2 className="about-reveal font-[family-name:var(--font-instrument-serif)] text-4xl sm:text-5xl font-normal leading-[1.08] tracking-tight text-[var(--text-primary)]">
+              Practical systems, built cleanly from interface to database.
             </h2>
 
-            <p className="about-reveal mt-7 text-base sm:text-lg leading-relaxed text-[#f4f2ec]/90">
+            <p className="about-reveal mt-6 text-base sm:text-[17px] leading-relaxed text-[var(--text-primary)]">
               {portfolioConfig.person.aboutIntro}
             </p>
 
-            <p className="about-reveal mt-5 text-base leading-relaxed text-[#a3a098]">
+            <p className="about-reveal mt-4 text-base leading-relaxed text-[var(--text-secondary)]">
               {portfolioConfig.person.aboutPhilosophy}
             </p>
 
-            {/* Professional Interests */}
-            <div className="about-reveal mt-10 border-t border-[rgba(244,242,236,0.1)] pt-8">
+            {/* Core Focus & Resume Download */}
+            <div className="about-reveal mt-10 border-t border-[var(--border-subtle)] pt-8">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h3 className="font-[family-name:var(--font-jetbrains)] text-xs uppercase tracking-widest text-[#6e6b64]">
-                  Core Focus &amp; Interests
+                <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                  Core Focus
                 </h3>
                 {portfolioConfig.person.cvUrl && (
                   <a
                     href={portfolioConfig.person.cvUrl}
                     download
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(244,242,236,0.14)] bg-[#111113] px-3 py-1 font-[family-name:var(--font-jetbrains)] text-[11px] text-[#a3a098] transition-colors hover:border-[#c8ff00] hover:text-[#c8ff00]"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
                   >
-                    <Download className="h-3 w-3" />
+                    <Download className="h-3.5 w-3.5" />
                     <span>Resume PDF</span>
                   </a>
                 )}
               </div>
-              <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+
+              <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 border-t border-[var(--border-subtle)]">
                 {portfolioConfig.person.aboutInterests.map((interest, idx) => (
                   <li
                     key={interest}
-                    className="flex items-center gap-3 rounded-xl border border-[rgba(244,242,236,0.08)] bg-[#111113] px-4 py-3 text-sm text-[#f4f2ec]"
+                    className="flex items-baseline gap-3 border-b border-[var(--border-subtle)] py-3.5 sm:pr-6 text-sm text-[var(--text-primary)]"
                   >
-                    <span className="font-[family-name:var(--font-jetbrains)] text-xs text-[#c8ff00]">
+                    <span className="font-[family-name:var(--font-jetbrains)] text-[11px] text-[var(--accent)] tabular-nums">
                       0{idx + 1}
                     </span>
                     <span>{interest}</span>

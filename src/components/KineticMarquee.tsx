@@ -1,73 +1,36 @@
-"use client";
+import React from "react";
 
-import React, { useEffect, useRef } from "react";
-import { gsap, prefersReducedMotion } from "@/lib/gsap";
-
-const MARQUEE_ITEMS = [
-  ".NET CORE (4.8–10)",
-  "ASP.NET MVC",
-  "NEXT.JS 16",
-  "REACT & TYPESCRIPT",
-  "MSSQL & POSTGRESQL",
-  "SAAS COMMAND CENTERS",
-  "RAZORPAY & OAUTH",
-  "GSAP & LENIS",
+const SECTORS = [
+  "Clinics & Healthcare Portals",
+  "Study-Abroad Consultancies",
+  "E-Commerce & OMS Systems",
+  "Paid-Ads Marketing Agencies",
 ];
 
 export function KineticMarquee() {
-  const trackRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track || prefersReducedMotion()) return;
-
-    const ctx = gsap.context(() => {
-      const tween = gsap.to(track, {
-        xPercent: -50,
-        repeat: -1,
-        duration: 28,
-        ease: "none",
-      });
-
-      gsap.to(tween, {
-        timeScale: 1,
-        scrollTrigger: {
-          trigger: track,
-          start: "top bottom",
-          end: "bottom top",
-          onUpdate: (self) => {
-            const vel = Math.min(2.6, Math.max(0.8, 1 + Math.abs(self.getVelocity()) / 900));
-            gsap.to(tween, {
-              timeScale: vel,
-              duration: 0.3,
-              overwrite: true,
-              onComplete: () => {
-                gsap.to(tween, { timeScale: 1, duration: 0.8 });
-              },
-            });
-          },
-        },
-      });
-    }, track);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <div
-      aria-hidden="true"
-      className="relative overflow-hidden border-y border-[rgba(244,242,236,0.1)] bg-[#0d0d0f] py-4 select-none"
+    <section
+      aria-label="Client sectors served"
+      className="border-y border-[var(--border-subtle)] bg-[var(--bg-surface)]/55 py-4"
     >
-      <div ref={trackRef} className="flex w-max items-center gap-8">
-        {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
-          <div key={`${item}-${idx}`} className="flex items-center gap-8">
-            <span className="font-[family-name:var(--font-syne)] text-sm sm:text-base font-semibold uppercase tracking-[0.14em] text-[#a3a098]">
-              {item}
+      <div className="mx-auto flex max-w-[1320px] flex-col gap-2 px-5 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
+        <span className="shrink-0 text-xs font-medium uppercase tracking-[0.14em] text-[var(--text-muted)]">
+          Built for
+        </span>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-1.5 text-sm text-[var(--text-secondary)]">
+          {SECTORS.map((sector, idx) => (
+            <span key={sector} className="inline-flex items-center gap-6">
+              <span>{sector}</span>
+              {idx < SECTORS.length - 1 && (
+                <span
+                  aria-hidden="true"
+                  className="hidden sm:inline-block h-1 w-1 rounded-full bg-[var(--border-strong)]"
+                />
+              )}
             </span>
-            <span className="h-1.5 w-1.5 rounded-full bg-[#c8ff00]" />
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

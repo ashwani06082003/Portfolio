@@ -1,12 +1,12 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { portfolioConfig } from "@/data/portfolio";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { useSmoothScroll } from "@/components/SmoothScrollProvider";
 import { MagneticButton } from "@/components/MagneticButton";
-import { HeroArchitectureVisual } from "@/components/HeroArchitectureVisual";
+import { HeroProductShowcase } from "@/components/HeroProductShowcase";
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -17,50 +17,18 @@ export function HeroSection() {
     if (!section || prefersReducedMotion()) return;
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        defaults: { ease: "power4.out" },
-        delay: 0.45,
-      });
-
-      tl.fromTo(
-        ".hero-eyebrow",
-        { y: 18, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.65 }
-      )
-        .fromTo(
-          ".hero-split-line",
-          { yPercent: 115, rotateX: -10 },
-          {
-            yPercent: 0,
-            rotateX: 0,
-            duration: 0.9,
-            stagger: 0.1,
-          },
-          "-=0.45"
-        )
-        .fromTo(
-          ".hero-fade-up",
-          { y: 22, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.7,
-            stagger: 0.08,
-          },
-          "-=0.55"
-        )
-        .fromTo(
-          ".hero-visual",
-          { y: 28, opacity: 0, scale: 0.97 },
-          {
-            y: 0,
-            opacity: 1,
-            scale: 1,
-            duration: 0.85,
-            ease: "power3.out",
-          },
-          "-=0.65"
-        );
+      gsap.fromTo(
+        ".hero-reveal",
+        { y: 16, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "transform",
+        }
+      );
     }, section);
 
     return () => ctx.revert();
@@ -70,66 +38,51 @@ export function HeroSection() {
     <section
       id="top"
       ref={sectionRef}
-      className="relative min-h-[calc(100vh-4rem)] flex items-center pt-24 pb-14 lg:pt-28 lg:pb-16 overflow-hidden"
+      className="relative flex items-center pt-28 pb-16 lg:pt-36 lg:pb-24"
     >
-      {/* Subtle radial spotlight */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-[#c8ff00]/[0.04] blur-[140px]"
-      />
-
-      <div className="relative mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
+      <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Editorial Column */}
-          <div className="lg:col-span-7">
-            {/* Eyebrow Metadata */}
-            <div className="hero-eyebrow flex flex-wrap items-center gap-3 text-xs">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(244,242,236,0.14)] bg-[#111113] px-3 py-1 font-[family-name:var(--font-jetbrains)] uppercase tracking-wider text-[#f4f2ec]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#c8ff00]" />
-                {portfolioConfig.person.role}
+          <div className="lg:col-span-6">
+            <p className="hero-reveal text-sm text-[var(--text-secondary)]">
+              <span className="font-medium text-[var(--text-primary)]">
+                {portfolioConfig.person.fullName}
               </span>
-              <span className="inline-flex items-center gap-1.5 font-[family-name:var(--font-jetbrains)] text-[#a3a098]">
-                <MapPin className="h-3.5 w-3.5 text-[#c8ff00]" />
-                {portfolioConfig.person.location} —{" "}
-                {portfolioConfig.person.timezone}
-              </span>
-            </div>
+              {" · "}
+              {portfolioConfig.person.role}
+              {" · "}
+              {portfolioConfig.person.location}
+            </p>
 
-            {/* Expressive Split-Text Headline */}
-            <h1 className="mt-6 font-[family-name:var(--font-syne)] text-[clamp(2.15rem,4vw,3.75rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[#f4f2ec]">
+            <h1 className="hero-reveal mt-5 font-[family-name:var(--font-instrument-serif)] text-[clamp(2.7rem,5.2vw,4.5rem)] font-normal leading-[1.03] tracking-[-0.02em] text-[var(--text-primary)]">
               {portfolioConfig.person.headline.map((line, idx) => (
-                <span key={idx} className="split-line-mask">
-                  <span
-                    className={`hero-split-line block ${
-                      idx === portfolioConfig.person.headline.length - 1
-                        ? "text-[#c8ff00]"
-                        : ""
-                    }`}
-                  >
-                    {line}
-                  </span>
+                <span
+                  key={idx}
+                  className={`block ${
+                    idx === portfolioConfig.person.headline.length - 1
+                      ? "italic text-[var(--accent)]"
+                      : ""
+                  }`}
+                >
+                  {line}
                 </span>
               ))}
             </h1>
 
-            {/* Introduction */}
-            <p className="hero-fade-up mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-[#a3a098]">
+            <p className="hero-reveal mt-6 max-w-lg text-base sm:text-[17px] leading-relaxed text-[var(--text-secondary)]">
               {portfolioConfig.person.tagline}
             </p>
 
-            {/* CTA Buttons */}
-            <div
-              data-cursor="OPEN"
-              className="hero-fade-up mt-8 flex flex-wrap items-center gap-4"
-            >
+            {/* Primary & Secondary CTAs (exact conversion actions preserved) */}
+            <div className="hero-reveal mt-8 flex flex-wrap items-center gap-3.5">
               <MagneticButton
                 href="https://eduluiza.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group gap-2.5 rounded-full bg-[#c8ff00] px-7 py-3.5 text-sm font-semibold tracking-wide text-[#0a0a0b] transition-colors hover:bg-[#d8ff4d]"
+                className="group gap-2 rounded-md bg-[var(--accent)] px-6 py-3 text-sm font-medium text-[var(--on-accent)] hover:bg-[var(--accent-hover)]"
               >
                 <span>Try Live CRM Demo</span>
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </MagneticButton>
 
               <MagneticButton
@@ -138,44 +91,44 @@ export function HeroSection() {
                   e.preventDefault();
                   scrollTo("#contact");
                 }}
-                className="gap-2 rounded-full border border-[rgba(244,242,236,0.2)] bg-[#111113] px-7 py-3.5 text-sm font-medium text-[#f4f2ec] transition-colors hover:border-[#f4f2ec]"
+                className="gap-2 rounded-md border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-6 py-3 text-sm font-medium text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >
                 <span>Book a 15-Min Build Call</span>
               </MagneticButton>
             </div>
 
-            {/* Verified Engineering Proof Strip */}
-            <div className="hero-fade-up mt-10 grid grid-cols-3 gap-4 sm:gap-6 border-t border-[rgba(244,242,236,0.1)] pt-5 max-w-xl">
+            {/* Quiet Proof Strip */}
+            <dl className="hero-reveal mt-10 grid grid-cols-3 gap-6 border-t border-[var(--border-subtle)] pt-6 max-w-md">
               <div>
-                <p className="font-[family-name:var(--font-syne)] text-xl sm:text-2xl font-bold text-[#f4f2ec]">
+                <dt className="text-xs text-[var(--text-muted)]">
+                  Live platforms
+                </dt>
+                <dd className="mt-1 font-[family-name:var(--font-instrument-serif)] text-3xl text-[var(--text-primary)] tabular-nums">
                   10+
-                </p>
-                <p className="mt-0.5 font-[family-name:var(--font-jetbrains)] text-[10px] uppercase tracking-wider text-[#6e6b64]">
-                  Live Platforms
-                </p>
+                </dd>
               </div>
               <div>
-                <p className="font-[family-name:var(--font-syne)] text-xl sm:text-2xl font-bold text-[#c8ff00]">
+                <dt className="text-xs text-[var(--text-muted)]">
+                  Faster SQL queries
+                </dt>
+                <dd className="mt-1 font-[family-name:var(--font-instrument-serif)] text-3xl text-[var(--accent)] tabular-nums">
                   ~60%
-                </p>
-                <p className="mt-0.5 font-[family-name:var(--font-jetbrains)] text-[10px] uppercase tracking-wider text-[#6e6b64]">
-                  Faster SQL Queries
-                </p>
+                </dd>
               </div>
               <div>
-                <p className="font-[family-name:var(--font-syne)] text-xl sm:text-2xl font-bold text-[#f4f2ec]">
+                <dt className="text-xs text-[var(--text-muted)]">
+                  Published papers
+                </dt>
+                <dd className="mt-1 font-[family-name:var(--font-instrument-serif)] text-3xl text-[var(--text-primary)] tabular-nums">
                   2
-                </p>
-                <p className="mt-0.5 font-[family-name:var(--font-jetbrains)] text-[10px] uppercase tracking-wider text-[#6e6b64]">
-                  Published Papers
-                </p>
+                </dd>
               </div>
-            </div>
+            </dl>
           </div>
 
-          {/* Right Interactive Visual Column */}
-          <div className="hero-visual lg:col-span-5">
-            <HeroArchitectureVisual />
+          {/* Right: Real Shipped Product Showcase */}
+          <div className="hero-reveal lg:col-span-6">
+            <HeroProductShowcase />
           </div>
         </div>
       </div>

@@ -1,7 +1,4 @@
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
-import { InteractiveTechBackdrop } from "@/components/InteractiveTechBackdrop";
-import { PageIntroCurtain } from "@/components/PageIntroCurtain";
-import { StudioCursor } from "@/components/StudioCursor";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { KineticMarquee } from "@/components/KineticMarquee";
@@ -17,9 +14,6 @@ import { Footer } from "@/components/Footer";
 export default function HomePage() {
   return (
     <SmoothScrollProvider>
-      <InteractiveTechBackdrop />
-      <PageIntroCurtain />
-      <StudioCursor />
       <Navbar />
       <main id="main-content" className="relative z-10">
         <HeroSection />

@@ -1,24 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #0a0a0b;
-  --bg-elevated: #111113;
-  --bg-surface: #161619;
-  --text-primary: #f4f2ec;
-  --text-secondary: #a3a098;
-  --text-muted: #6e6b64;
-  --accent: #c8ff00;
-  --accent-dim: rgba(200, 255, 0, 0.12);
-  --border-subtle: rgba(244, 242, 236, 0.1);
-  --border-strong: rgba(244, 242, 236, 0.22);
+  --bg-primary: #f6f4ee;
+  --bg-elevated: #ffffff;
+  --bg-surface: #ece8df;
+  --text-primary: #111111;
+  --text-secondary: #57534e;
+  --text-muted: #6b655d;
+  --accent: #1b4332;
+  --accent-hover: #143225;
+  --accent-soft: rgba(27, 67, 50, 0.08);
+  --accent-border: rgba(27, 67, 50, 0.25);
+  --on-accent: #ffffff;
+  --border-subtle: rgba(17, 17, 17, 0.1);
+  --border-strong: rgba(17, 17, 17, 0.22);
 }
 
 @theme inline {
   --color-background: var(--bg-primary);
   --color-foreground: var(--text-primary);
   --color-accent: var(--accent);
-  --font-display: var(--font-syne);
-  --font-sans: var(--font-jakarta);
+  --font-serif: var(--font-instrument-serif);
+  --font-sans: var(--font-inter);
   --font-mono: var(--font-jetbrains);
 }
 
@@ -48,7 +51,7 @@ html.lenis body {
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -56,15 +59,7 @@ body {
 
 ::selection {
   background-color: var(--accent);
-  color: #0a0a0b;
-}
-
-/* Subtle editorial grid overlay */
-.bg-editorial-grid {
-  background-image:
-    linear-gradient(to right, rgba(244, 242, 236, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(244, 242, 236, 0.03) 1px, transparent 1px);
-  background-size: 72px 72px;
+  color: var(--on-accent);
 }
 
 /* Custom minimal scrollbar */
@@ -78,7 +73,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(244, 242, 236, 0.18);
+  background: rgba(17, 17, 17, 0.2);
   border-radius: 9999px;
 }
 

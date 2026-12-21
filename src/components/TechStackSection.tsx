@@ -22,16 +22,17 @@ export function TechStackSection() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ".stack-reveal",
-        { y: 26, opacity: 0 },
+        { y: 18, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.75,
-          stagger: 0.08,
+          duration: 0.6,
+          stagger: 0.06,
           ease: "power3.out",
+          clearProps: "transform",
           scrollTrigger: {
             trigger: section,
-            start: "top 92%",
+            start: "top 90%",
             once: true,
           },
         }
@@ -48,13 +49,14 @@ export function TechStackSection() {
     const cards = grid.querySelectorAll(".stack-item-card");
     gsap.fromTo(
       cards,
-      { y: 16, opacity: 0 },
+      { y: 10, opacity: 0 },
       {
         y: 0,
         opacity: 1,
-        duration: 0.45,
-        stagger: 0.05,
-        ease: "power3.out",
+        duration: 0.35,
+        stagger: 0.04,
+        ease: "power2.out",
+        clearProps: "transform",
       }
     );
   }, [activeCategoryId]);
@@ -63,29 +65,29 @@ export function TechStackSection() {
     <section
       id="stack"
       ref={sectionRef}
-      className="relative border-t border-[rgba(244,242,236,0.1)] py-24 lg:py-32"
+      className="relative border-t border-[var(--border-subtle)] py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
+        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="stack-reveal font-[family-name:var(--font-jetbrains)] text-xs uppercase tracking-widest text-[#c8ff00]">
-              03 // TECHNOLOGY STACK
+            <p className="stack-reveal text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
+              Stack
             </p>
-            <h2 className="stack-reveal mt-3 font-[family-name:var(--font-syne)] text-3xl sm:text-5xl font-bold tracking-tight text-[#f4f2ec]">
-              Tools &amp; Technologies
+            <h2 className="stack-reveal mt-2.5 font-[family-name:var(--font-instrument-serif)] text-4xl sm:text-5xl font-normal tracking-tight text-[var(--text-primary)]">
+              Tools &amp; technologies
             </h2>
           </div>
-          <p className="stack-reveal max-w-md text-sm leading-relaxed text-[#a3a098]">
-            A practical, production-tested toolkit organized by architectural
-            layer — selected for reliability, clarity, and speed of delivery.
+          <p className="stack-reveal max-w-md text-sm leading-relaxed text-[var(--text-secondary)]">
+            A production-tested toolkit organized by layer, chosen for long-term
+            maintainability and fast delivery.
           </p>
         </div>
 
-        {/* Interactive Category Tabs */}
+        {/* Bottom-Ruled Category Tabs */}
         <div
           role="tablist"
           aria-label="Technology Stack Categories"
-          className="stack-reveal mt-10 flex flex-wrap gap-2.5"
+          className="stack-reveal mt-10 flex flex-wrap gap-6 border-b border-[var(--border-subtle)]"
         >
           {portfolioConfig.techCategories.map((category) => {
             const isActive = category.id === activeCategoryId;
@@ -96,13 +98,16 @@ export function TechStackSection() {
                 type="button"
                 aria-selected={isActive}
                 onClick={() => setActiveCategoryId(category.id)}
-                className={`rounded-full border px-5 py-2.5 text-xs sm:text-sm font-medium transition-all duration-200 ${
+                className={`relative pb-3 text-sm font-medium transition-colors whitespace-nowrap ${
                   isActive
-                    ? "border-[#c8ff00] bg-[#c8ff00] text-[#0a0a0b] font-semibold"
-                    : "border-[rgba(244,242,236,0.14)] bg-[#111113] text-[#a3a098] hover:border-[rgba(244,242,236,0.3)] hover:text-[#f4f2ec]"
+                    ? "text-[var(--text-primary)]"
+                    : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                 }`}
               >
                 {category.label}
+                {isActive && (
+                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[var(--accent)]" />
+                )}
               </button>
             );
           })}
@@ -111,43 +116,40 @@ export function TechStackSection() {
         {/* Active Category Panel */}
         <div
           role="tabpanel"
-          className="mt-8 rounded-2xl border border-[rgba(244,242,236,0.12)] bg-[#111113] p-6 sm:p-8 lg:p-10"
+          className="mt-8 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-8 lg:p-10"
         >
-          <div className="flex flex-col gap-2 border-b border-[rgba(244,242,236,0.08)] pb-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-2 border-b border-[var(--border-subtle)] pb-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h3 className="font-[family-name:var(--font-syne)] text-2xl font-bold text-[#f4f2ec]">
+              <h3 className="font-[family-name:var(--font-instrument-serif)] text-3xl text-[var(--text-primary)]">
                 {activeCategory.label}
               </h3>
-              <p className="mt-1 text-sm text-[#a3a098]">
+              <p className="mt-1 text-sm text-[var(--text-secondary)]">
                 {activeCategory.description}
               </p>
             </div>
-            <span className="font-[family-name:var(--font-jetbrains)] text-xs text-[#6e6b64]">
-              {activeCategory.items.length} TECHNOLOGIES
+            <span className="font-[family-name:var(--font-jetbrains)] text-xs text-[var(--text-muted)] tabular-nums">
+              {activeCategory.items.length} items
             </span>
           </div>
 
           <div
             ref={gridRef}
-            className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+            className="mt-6 grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-3"
           >
             {activeCategory.items.map((item, idx) => (
               <div
                 key={item.name}
-                className="stack-item-card group flex flex-col justify-between rounded-xl border border-[rgba(244,242,236,0.08)] bg-[#0a0a0b]/70 p-5 transition-colors duration-200 hover:border-[#c8ff00]/50"
+                className="stack-item-card border-b border-[var(--border-subtle)] py-4"
               >
-                <div className="flex items-center justify-between">
-                  <span className="font-[family-name:var(--font-jetbrains)] text-[11px] text-[#6e6b64]">
-                    0{idx + 1}
-                  </span>
-                  <span className="h-1.5 w-1.5 rounded-full bg-[rgba(244,242,236,0.2)] transition-colors group-hover:bg-[#c8ff00]" />
-                </div>
-                <div className="mt-4">
-                  <p className="font-[family-name:var(--font-syne)] text-lg font-semibold text-[#f4f2ec] group-hover:text-[#c8ff00] transition-colors">
-                    {item.name}
-                  </p>
-                  <p className="mt-1 text-xs text-[#a3a098]">{item.context}</p>
-                </div>
+                <span className="font-[family-name:var(--font-jetbrains)] text-[11px] text-[var(--text-muted)] tabular-nums">
+                  0{idx + 1}
+                </span>
+                <p className="mt-1.5 text-base font-semibold text-[var(--text-primary)]">
+                  {item.name}
+                </p>
+                <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+                  {item.context}
+                </p>
               </div>
             ))}
           </div>

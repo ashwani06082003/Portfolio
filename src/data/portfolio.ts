@@ -65,16 +65,16 @@ export const portfolioConfig = {
     brandMark: "AD.",
     role: "Full-Stack & .NET Developer",
     headline: [
-      "Custom Live Slot-Booking &",
-      "Zero-Fee Business CRMs —",
-      "Shipped in 5–7 Days",
+      "Custom Booking &",
+      "Business CRMs,",
+      "shipped in 5–7 days.",
     ],
     tagline:
-      "I build custom-branded ASP.NET Core + SQL Server booking engines and UTM lead CRMs for Clinics, Immigration/Study Consultants, and Paid-Ads Marketing Agencies — replacing $100+/mo SaaS bloat.",
+      "I build branded ASP.NET Core and SQL Server booking systems and lead CRMs for clinics, study-abroad consultants, and ad agencies — without monthly SaaS fees.",
     aboutIntro:
-      "I enjoy working across the entire software lifecycle — from responsive React, Next.js, Tailwind CSS, and Bootstrap 5 interfaces to resilient ASP.NET Core MVC backends, ADO.NET / SQL Server stored procedures, and multi-tenant SaaS architectures.",
+      "I enjoy working across the full software lifecycle — from responsive React, Next.js, Tailwind CSS, and Bootstrap 5 interfaces to reliable ASP.NET Core MVC backends, ADO.NET / SQL Server stored procedures, and multi-tenant SaaS architectures.",
     aboutPhilosophy:
-      "Production software demands clarity, speed, and reliability. Whether optimizing MSSQL queries to cut database round-trips by 60%, building Razorpay-backed billing and inventory engines, or shipping clean admin command centers, I focus on maintainable code and measurable business impact.",
+      "Production software demands clarity, speed, and reliability. Whether optimizing MSSQL queries to cut database round-trips by 60%, building Razorpay-backed billing and inventory engines, or shipping practical admin dashboards, I focus on maintainable code and measurable speed.",
     aboutInterests: [
       ".NET Core & ASP.NET MVC Architecture",
       "Multi-Tenant SaaS & Admin Panels",

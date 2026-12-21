@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import {
   ArrowLeft,
@@ -13,7 +14,6 @@ import {
 import { portfolioConfig, ProjectItem } from "@/data/portfolio";
 import { gsap, ScrollTrigger, prefersReducedMotion } from "@/lib/gsap";
 import { ProjectCover } from "@/components/ProjectCover";
-import { FilmstripWaveBackdrop } from "@/components/FilmstripWaveBackdrop";
 
 const CATEGORY_FILTERS = [
   { id: "all", label: "All Projects" },
@@ -41,9 +41,9 @@ function ProjectCard({
   const activeImage = activeView?.image ?? project.coverImage;
 
   return (
-    <article className="group flex w-full flex-col justify-between rounded-2xl border border-[rgba(244,242,236,0.12)] bg-[#111113] transition-colors duration-300 hover:border-[rgba(244,242,236,0.28)]">
-      {/* Cover Preview with GSAP clip-path target */}
-      <div className="project-cover-reveal relative h-64 sm:h-72 lg:h-80 overflow-hidden rounded-t-2xl border-b border-[rgba(244,242,236,0.08)]">
+    <article className="group flex h-full w-full flex-col justify-between overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] transition-[border-color,box-shadow] duration-300 hover:border-[var(--border-strong)] hover:shadow-[0_14px_34px_-22px_rgba(17,17,17,0.2)]">
+      {/* Cover Preview */}
+      <div className="relative h-64 sm:h-72 lg:h-80 overflow-hidden border-b border-[var(--border-subtle)]">
         <ProjectCover
           project={project}
           activeImage={activeImage}
@@ -51,10 +51,10 @@ function ProjectCard({
         />
       </div>
 
-      {/* Interactive View Switcher for Multi-View SaaS / Admin Projects */}
+      {/* Multi-View Switcher */}
       {project.gallery && project.gallery.length > 1 && (
-        <div className="flex flex-wrap items-center gap-1.5 border-b border-[rgba(244,242,236,0.08)] bg-[#0a0a0b]/60 px-5 py-2.5">
-          <span className="mr-1 font-[family-name:var(--font-jetbrains)] text-[10px] uppercase tracking-wider text-[#6e6b64]">
+        <div className="flex flex-wrap items-center gap-1.5 border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 px-5 py-2.5">
+          <span className="mr-1.5 text-[11px] text-[var(--text-muted)]">
             Views:
           </span>
           {project.gallery.map((view, idx) => (
@@ -62,10 +62,10 @@ function ProjectCard({
               key={view.label}
               type="button"
               onClick={() => setSelectedViewIdx(idx)}
-              className={`rounded-full px-2.5 py-1 font-[family-name:var(--font-jetbrains)] text-[10px] transition-colors duration-150 ${
+              className={`rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors ${
                 idx === selectedViewIdx
-                  ? "bg-[#c8ff00] font-semibold text-[#0a0a0b]"
-                  : "border border-[rgba(244,242,236,0.12)] bg-[#111113] text-[#a3a098] hover:text-[#f4f2ec]"
+                  ? "bg-[var(--accent)] text-[var(--on-accent)]"
+                  : "border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
               }`}
             >
               {view.label}
@@ -74,56 +74,55 @@ function ProjectCard({
         </div>
       )}
 
-      {/* Content */}
+      {/* Card Body */}
       <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
         <div>
           <div className="flex items-center justify-between gap-3">
-            <span className="font-[family-name:var(--font-jetbrains)] text-xs text-[#c8ff00]">
-              {project.index} — {project.subtitle}
+            <span className="font-[family-name:var(--font-jetbrains)] text-[11px] text-[var(--text-muted)]">
+              {project.index} · {project.subtitle}
             </span>
-            <span className="shrink-0 rounded-full border border-[rgba(244,242,236,0.12)] bg-[#161619] px-2.5 py-0.5 font-[family-name:var(--font-jetbrains)] text-[10px] uppercase tracking-wider text-[#a3a098]">
+            <span className="shrink-0 rounded-md bg-[var(--bg-surface)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
               {project.status}
             </span>
           </div>
 
-          <h3 className="mt-3 font-[family-name:var(--font-syne)] text-2xl sm:text-3xl font-bold tracking-tight text-[#f4f2ec] group-hover:text-[#c8ff00] transition-colors">
+          <h3 className="mt-2.5 font-[family-name:var(--font-instrument-serif)] text-3xl font-normal tracking-tight text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
             {project.title}
           </h3>
 
-          <p className="mt-3 text-sm leading-relaxed text-[#a3a098]">
+          <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
             {project.description}
           </p>
 
-          <div className="mt-4 rounded-xl border border-[rgba(244,242,236,0.08)] bg-[#0a0a0b]/60 p-3.5">
-            <p className="font-[family-name:var(--font-jetbrains)] text-[10px] uppercase tracking-widest text-[#6e6b64]">
-              My Contribution
+          <div className="mt-4 border-l-2 border-[var(--accent)]/40 pl-3.5 py-0.5">
+            <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
+              Contribution
             </p>
-            <p className="mt-1 text-xs leading-relaxed text-[#f4f2ec]/90">
+            <p className="mt-1 text-xs leading-relaxed text-[var(--text-primary)]">
               {project.contribution}
             </p>
           </div>
         </div>
 
-        {/* Tech Stack & Links */}
         <div className="mt-6">
           <div className="flex flex-wrap gap-1.5">
             {project.techStack.map((tech) => (
               <span
                 key={tech}
-                className="rounded-md border border-[rgba(244,242,236,0.1)] bg-[#161619] px-2.5 py-1 font-[family-name:var(--font-jetbrains)] text-[11px] text-[#a3a098]"
+                className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2 py-0.5 font-[family-name:var(--font-jetbrains)] text-[11px] text-[var(--text-secondary)]"
               >
                 {tech}
               </span>
             ))}
           </div>
 
-          <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[rgba(244,242,236,0.08)] pt-4">
+          <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[var(--border-subtle)] pt-4">
             <button
               type="button"
               onClick={() => onOpenPreview(projectIdx, selectedViewIdx)}
-              className="font-[family-name:var(--font-jetbrains)] text-[11px] text-[#a3a098] hover:text-[#c8ff00] transition-colors"
+              className="text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"
             >
-              Inspect Screenshot →
+              Inspect screenshot →
             </button>
 
             {project.liveUrl ? (
@@ -131,15 +130,15 @@ function ProjectCard({
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-[rgba(244,242,236,0.2)] bg-[#161619] px-3.5 py-1.5 text-xs font-medium text-[#f4f2ec] hover:border-[#c8ff00] hover:bg-[#c8ff00] hover:text-[#0a0a0b] transition-colors"
+                className="ml-auto inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)] transition-colors"
               >
-                <span>Visit Live Site</span>
+                <span>Visit live site</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             ) : (
-              <span className="ml-auto inline-flex items-center gap-1.5 font-[family-name:var(--font-jetbrains)] text-[11px] text-[#6e6b64]">
+              <span className="ml-auto inline-flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
                 <Lock className="h-3 w-3" />
-                <span>Private SaaS Portal</span>
+                <span>Private SaaS portal</span>
               </span>
             )}
           </div>
@@ -158,11 +157,6 @@ export function SelectedWorkSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [reelProgress, setReelProgress] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
-  const [reelPointer, setReelPointer] = useState({
-    x: 0.5,
-    y: 0.5,
-    active: false,
-  });
 
   const [modalState, setModalState] = useState<{
     projectIdx: number;
@@ -192,38 +186,21 @@ export function SelectedWorkSection() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ".work-header-reveal",
-        { y: 24, opacity: 0 },
+        { y: 18, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.7,
-          stagger: 0.08,
+          duration: 0.6,
+          stagger: 0.06,
           ease: "power3.out",
+          clearProps: "transform",
           scrollTrigger: {
             trigger: section,
-            start: "top 92%",
+            start: "top 90%",
             once: true,
           },
         }
       );
-
-      gsap.utils.toArray<HTMLElement>(".project-cover-reveal").forEach((el) => {
-        gsap.fromTo(
-          el,
-          { clipPath: "inset(6% 0% 6% 0%)", opacity: 0.7 },
-          {
-            clipPath: "inset(0% 0% 0% 0%)",
-            opacity: 1,
-            duration: 0.8,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: el,
-              start: "top 94%",
-              once: true,
-            },
-          }
-        );
-      });
     }, section);
 
     return () => ctx.revert();
@@ -259,13 +236,14 @@ export function SelectedWorkSection() {
         if (cards && cards.length > 0) {
           gsap.fromTo(
             cards,
-            { y: 26, opacity: 0 },
+            { y: 18, opacity: 0 },
             {
               y: 0,
               opacity: 1,
-              duration: 0.65,
-              stagger: 0.08,
+              duration: 0.5,
+              stagger: 0.06,
               ease: "power3.out",
+              clearProps: "transform",
               onComplete: () => ScrollTrigger.refresh(),
             }
           );
@@ -348,22 +326,22 @@ export function SelectedWorkSection() {
     <section
       id="work"
       ref={sectionRef}
-      className="relative border-t border-[rgba(244,242,236,0.1)] py-24 lg:py-32"
+      className="relative py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
-        {/* Services / What I Build Strip */}
-        <div className="work-header-reveal mb-14 rounded-2xl border border-[rgba(244,242,236,0.12)] bg-[#111113]/85 px-5 py-4 sm:px-6 sm:py-5">
+      <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
+        {/* Clean Editorial Services Strip */}
+        <div className="work-header-reveal mb-14 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-5 py-4 sm:px-7 sm:py-5">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
-            <span className="shrink-0 font-[family-name:var(--font-jetbrains)] text-[11px] uppercase tracking-widest text-[#c8ff00]">
-              Services // What I Build
+            <span className="shrink-0 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
+              What I build
             </span>
-            <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-2 text-sm text-[#f4f2ec]">
-              <span className="inline-flex items-center gap-2">
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#c8ff00]" />
+            <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-2 text-sm text-[var(--text-primary)]">
+              <span className="inline-flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
                 Clinic &amp; Consultant Slot-Booking + Patient/Student CRM ($0/mo SaaS fees)
               </span>
-              <span className="inline-flex items-center gap-2">
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#c8ff00]" />
+              <span className="inline-flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
                 White-Label ASP.NET Core + SQL Builds for Marketing Agencies (5–7 day delivery)
               </span>
             </div>
@@ -371,24 +349,24 @@ export function SelectedWorkSection() {
         </div>
 
         {/* Section Header */}
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="work-header-reveal font-[family-name:var(--font-jetbrains)] text-xs uppercase tracking-widest text-[#c8ff00]">
-              01 // SELECTED WORK
+            <p className="work-header-reveal text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
+              Selected Work
             </p>
-            <h2 className="work-header-reveal mt-3 font-[family-name:var(--font-syne)] text-3xl sm:text-5xl font-bold tracking-tight text-[#f4f2ec]">
-              Live Platforms &amp; SaaS Systems
+            <h2 className="work-header-reveal mt-2.5 font-[family-name:var(--font-instrument-serif)] text-4xl sm:text-5xl font-normal tracking-tight text-[var(--text-primary)]">
+              Live platforms &amp; client systems
             </h2>
           </div>
-          <p className="work-header-reveal max-w-md text-sm leading-relaxed text-[#a3a098]">
-            Production websites, multi-tenant SaaS command centers, e-commerce
-            OMS dashboards, and institutional portals — inspect screenshots or
-            visit live deployments.
+          <p className="work-header-reveal max-w-md text-sm leading-relaxed text-[var(--text-secondary)]">
+            Production websites, multi-tenant rental dashboards, e-commerce order
+            systems, and licensed healthcare portals. Inspect any screenshot or
+            visit the live deployment.
           </p>
         </div>
 
-        {/* Category Filter Bar */}
-        <div className="work-header-reveal mt-8 flex flex-wrap gap-2">
+        {/* Clean Underline Category Filter Bar */}
+        <div className="work-header-reveal mt-8 flex flex-wrap gap-2 border-b border-[var(--border-subtle)] pb-4">
           {CATEGORY_FILTERS.map((filter) => {
             const count =
               filter.id === "all"
@@ -406,10 +384,10 @@ export function SelectedWorkSection() {
                   setShowAll(false);
                   requestAnimationFrame(() => ScrollTrigger.refresh());
                 }}
-                className={`rounded-full border px-4 py-2 text-xs font-medium transition-colors duration-150 ${
+                className={`rounded-md px-3.5 py-2 text-xs font-medium transition-colors ${
                   isActive
-                    ? "border-[#c8ff00] bg-[#c8ff00] font-semibold text-[#0a0a0b]"
-                    : "border-[rgba(244,242,236,0.14)] bg-[#111113] text-[#a3a098] hover:border-[rgba(244,242,236,0.3)] hover:text-[#f4f2ec]"
+                    ? "bg-[var(--accent)] text-[var(--on-accent)]"
+                    : "border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
                 }`}
               >
                 {filter.label} ({count})
@@ -418,7 +396,7 @@ export function SelectedWorkSection() {
           })}
         </div>
 
-        {/* Responsive Project Grid (First 6 + Smooth Expand) */}
+        {/* Responsive Project Grid */}
         <div
           ref={gridRef}
           className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8"
@@ -444,42 +422,27 @@ export function SelectedWorkSection() {
             <button
               type="button"
               onClick={handleToggleShowAll}
-              className="group inline-flex items-center gap-2.5 rounded-full border border-[rgba(244,242,236,0.2)] bg-[#111113] px-7 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#f4f2ec] transition-colors duration-200 hover:border-[#c8ff00] hover:bg-[#c8ff00] hover:text-[#0a0a0b]"
+              className="inline-flex items-center gap-2 rounded-md border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-6 py-3 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)]"
             >
               <span>
                 {showAll
                   ? "Show Less Projects"
                   : `Show ${remainingCount} More Projects`}
               </span>
-              <span className="font-[family-name:var(--font-jetbrains)] text-[11px] opacity-75">
+              <span className="font-[family-name:var(--font-jetbrains)] text-[11px] opacity-80">
                 {showAll ? "↑" : `+${remainingCount}`}
               </span>
             </button>
           </div>
         )}
 
-        {/* Compact Visual-First Horizontal Filmstrip Reel with Hover-Reactive DFD & Code-Wave Backdrop */}
-        <div
-          onMouseMove={(e) => {
-            const rect = e.currentTarget.getBoundingClientRect();
-            setReelPointer({
-              x: (e.clientX - rect.left) / rect.width,
-              y: (e.clientY - rect.top) / rect.height,
-              active: true,
-            });
-          }}
-          onMouseLeave={() =>
-            setReelPointer((prev) => ({ ...prev, active: false }))
-          }
-          className="relative mt-16 overflow-hidden rounded-2xl border border-[rgba(244,242,236,0.12)] bg-[#0b0b0d] p-5 sm:p-7"
-        >
-          <FilmstripWaveBackdrop pointer={reelPointer} />
-
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <MoveHorizontal className="h-4 w-4 text-[#c8ff00]" />
-              <span className="font-[family-name:var(--font-jetbrains)] text-xs uppercase tracking-widest text-[#f4f2ec]">
-                Visual Index Filmstrip — Drag or Hover ({activeIndex + 1}/
+        {/* Calm Editorial Visual Index Strip (zero canvas particles) */}
+        <div className="mt-16 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/55 p-5 sm:p-7">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-2.5">
+              <MoveHorizontal className="h-4 w-4 text-[var(--accent)]" />
+              <span className="text-xs font-medium text-[var(--text-primary)]">
+                Visual Index — Drag to browse ({activeIndex + 1}/
                 {portfolioConfig.projects.length})
               </span>
             </div>
@@ -489,7 +452,7 @@ export function SelectedWorkSection() {
                 type="button"
                 onClick={() => scrollByCard(-1)}
                 aria-label="Previous filmstrip slide"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(244,242,236,0.16)] bg-[#111113]/90 text-[#f4f2ec] transition-colors hover:border-[#c8ff00] hover:text-[#c8ff00]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >
                 <ArrowLeft className="h-4 w-4" />
               </button>
@@ -497,7 +460,7 @@ export function SelectedWorkSection() {
                 type="button"
                 onClick={() => scrollByCard(1)}
                 aria-label="Next filmstrip slide"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(244,242,236,0.16)] bg-[#111113]/90 text-[#f4f2ec] transition-colors hover:border-[#c8ff00] hover:text-[#c8ff00]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >
                 <ArrowRight className="h-4 w-4" />
               </button>
@@ -506,22 +469,21 @@ export function SelectedWorkSection() {
 
           <div
             ref={trackRef}
-            data-cursor="DRAG"
             onScroll={handleTrackScroll}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUpOrLeave}
             onPointerLeave={handlePointerUpOrLeave}
-            className={`relative z-10 mt-6 flex gap-5 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+            className={`mt-5 flex gap-5 overflow-x-auto pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
               isDragging ? "cursor-grabbing" : "cursor-grab"
             }`}
           >
             {portfolioConfig.projects.map((project, idx) => (
               <div
                 key={`reel-${project.id}`}
-                className="group w-[78vw] sm:w-[340px] lg:w-[380px] shrink-0 select-none overflow-hidden rounded-xl border border-[rgba(244,242,236,0.14)] bg-[#111113]/90 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#c8ff00]/60"
+                className="group w-[78vw] sm:w-[340px] lg:w-[380px] shrink-0 select-none overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] transition-all duration-300 hover:border-[var(--border-strong)]"
               >
-                <div className="relative h-48 overflow-hidden border-b border-[rgba(244,242,236,0.08)]">
+                <div className="relative h-48 overflow-hidden border-b border-[var(--border-subtle)]">
                   <ProjectCover
                     project={project}
                     onExpand={() => setModalState({ projectIdx: idx, viewIdx: 0 })}
@@ -529,10 +491,10 @@ export function SelectedWorkSection() {
                 </div>
                 <div className="flex items-center justify-between gap-3 px-4 py-3">
                   <div className="min-w-0">
-                    <p className="font-[family-name:var(--font-jetbrains)] text-[10px] text-[#c8ff00]">
-                      {project.index} {"//"} {project.accentLabel}
+                    <p className="font-[family-name:var(--font-jetbrains)] text-[10px] text-[var(--text-muted)]">
+                      {project.index} · {project.accentLabel}
                     </p>
-                    <p className="truncate font-[family-name:var(--font-syne)] text-base font-bold text-[#f4f2ec]">
+                    <p className="truncate font-[family-name:var(--font-instrument-serif)] text-xl text-[var(--text-primary)]">
                       {project.title}
                     </p>
                   </div>
@@ -543,7 +505,7 @@ export function SelectedWorkSection() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Open ${project.title}`}
-                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[rgba(244,242,236,0.18)] text-[#f4f2ec] transition-colors hover:border-[#c8ff00] hover:bg-[#c8ff00] hover:text-[#0a0a0b]"
+                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[var(--border-strong)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)]"
                     >
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
@@ -552,7 +514,7 @@ export function SelectedWorkSection() {
                       type="button"
                       onClick={() => setModalState({ projectIdx: idx, viewIdx: 0 })}
                       aria-label={`Inspect ${project.title}`}
-                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[rgba(244,242,236,0.18)] text-[#a3a098] transition-colors hover:border-[#c8ff00] hover:text-[#c8ff00]"
+                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[var(--border-strong)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
                     >
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </button>
@@ -562,117 +524,120 @@ export function SelectedWorkSection() {
             ))}
           </div>
 
-          {/* Filmstrip Scrub Progress Track */}
-          <div className="relative z-10 mt-2 h-[2px] w-full overflow-hidden rounded-full bg-[rgba(244,242,236,0.1)]">
+          <div className="mt-2 h-[2px] w-full overflow-hidden rounded-full bg-[var(--border-subtle)]">
             <div
-              className="h-full bg-[#c8ff00] transition-[width] duration-150"
+              className="h-full bg-[var(--accent)] transition-[width] duration-150"
               style={{ width: `${Math.max(10, reelProgress)}%` }}
             />
           </div>
         </div>
       </div>
 
-      {/* High-Res Interactive Lightbox Modal */}
-      {modalProject && modalState && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${modalProject.title} preview`}
-          onClick={() => setModalState(null)}
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-[#0a0a0b]/92 backdrop-blur-md p-4 sm:p-8"
-        >
+      {/* High-Res Interactive Lightbox Modal (portaled to body so z-[80] always clears header z-50) */}
+      {typeof document !== "undefined" &&
+        modalProject &&
+        modalState &&
+        createPortal(
           <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-[rgba(244,242,236,0.18)] bg-[#111113] shadow-2xl"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${modalProject.title} preview`}
+            onClick={() => setModalState(null)}
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#111111]/75 backdrop-blur-sm p-4 sm:p-8"
           >
-            {/* Modal Header */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(244,242,236,0.1)] px-5 py-3.5">
-              <div>
-                <p className="font-[family-name:var(--font-jetbrains)] text-[10px] uppercase tracking-widest text-[#c8ff00]">
-                  {modalProject.index} {"//"} {modalViewLabel}
-                </p>
-                <p className="font-[family-name:var(--font-syne)] text-base sm:text-lg font-semibold text-[#f4f2ec]">
-                  {modalProject.title}
-                </p>
-              </div>
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] shadow-2xl"
+            >
+              {/* Modal Header */}
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] px-5 py-3.5">
+                <div>
+                  <p className="font-[family-name:var(--font-jetbrains)] text-[10px] uppercase tracking-wider text-[var(--accent)]">
+                    {modalProject.index} · {modalViewLabel}
+                  </p>
+                  <p className="font-[family-name:var(--font-instrument-serif)] text-2xl text-[var(--text-primary)]">
+                    {modalProject.title}
+                  </p>
+                </div>
 
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => stepModalProject(-1)}
-                  aria-label="Previous project in lightbox"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[rgba(244,242,236,0.16)] text-[#f4f2ec] hover:border-[#c8ff00] hover:text-[#c8ff00]"
-                >
-                  <ArrowLeft className="h-3.5 w-3.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => stepModalProject(1)}
-                  aria-label="Next project in lightbox"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[rgba(244,242,236,0.16)] text-[#f4f2ec] hover:border-[#c8ff00] hover:text-[#c8ff00]"
-                >
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </button>
-
-                {modalProject.liveUrl && (
-                  <a
-                    href={modalProject.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="ml-1 inline-flex items-center gap-1.5 rounded-full bg-[#c8ff00] px-3.5 py-1.5 text-xs font-semibold text-[#0a0a0b]"
-                  >
-                    <span>Open Live Site</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                )}
-
-                <button
-                  type="button"
-                  onClick={() => setModalState(null)}
-                  aria-label="Close preview"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[rgba(244,242,236,0.16)] text-[#f4f2ec] hover:border-[#c8ff00] hover:text-[#c8ff00]"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
-
-            {/* In-Modal View Switcher for Multi-View Projects */}
-            {modalProject.gallery && modalProject.gallery.length > 1 && (
-              <div className="flex flex-wrap items-center gap-2 border-b border-[rgba(244,242,236,0.08)] bg-[#0a0a0b]/70 px-5 py-2.5">
-                {modalProject.gallery.map((view, idx) => (
+                <div className="flex items-center gap-2">
                   <button
-                    key={view.label}
                     type="button"
-                    onClick={() =>
-                      setModalState((prev) =>
-                        prev ? { ...prev, viewIdx: idx } : null
-                      )
-                    }
-                    className={`rounded-full px-3 py-1 font-[family-name:var(--font-jetbrains)] text-[11px] transition-colors ${
-                      idx === modalState.viewIdx
-                        ? "bg-[#c8ff00] font-semibold text-[#0a0a0b]"
-                        : "border border-[rgba(244,242,236,0.14)] bg-[#111113] text-[#a3a098] hover:text-[#f4f2ec]"
-                    }`}
+                    onClick={() => stepModalProject(-1)}
+                    aria-label="Previous project in lightbox"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-strong)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
                   >
-                    {view.label}
+                    <ArrowLeft className="h-3.5 w-3.5" />
                   </button>
-                ))}
-              </div>
-            )}
+                  <button
+                    type="button"
+                    onClick={() => stepModalProject(1)}
+                    aria-label="Next project in lightbox"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-strong)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  >
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
 
-            <div className="relative aspect-[16/10] w-full bg-[#0a0a0b]">
-              <Image
-                src={modalImage}
-                alt={`${modalProject.title} — ${modalViewLabel}`}
-                fill
-                sizes="90vw"
-                className="object-contain"
-              />
+                  {modalProject.liveUrl && (
+                    <a
+                      href={modalProject.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ml-1 inline-flex items-center gap-1.5 rounded-md bg-[var(--accent)] px-3.5 py-1.5 text-xs font-medium text-[var(--on-accent)] hover:bg-[var(--accent-hover)]"
+                    >
+                      <span>Open live site</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => setModalState(null)}
+                    aria-label="Close preview"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-strong)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+
+              {/* In-Modal View Switcher */}
+              {modalProject.gallery && modalProject.gallery.length > 1 && (
+                <div className="flex flex-wrap items-center gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-primary)] px-5 py-2.5">
+                  {modalProject.gallery.map((view, idx) => (
+                    <button
+                      key={view.label}
+                      type="button"
+                      onClick={() =>
+                        setModalState((prev) =>
+                          prev ? { ...prev, viewIdx: idx } : null
+                        )
+                      }
+                      className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
+                        idx === modalState.viewIdx
+                          ? "bg-[var(--accent)] text-[var(--on-accent)]"
+                          : "border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                      }`}
+                    >
+                      {view.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              <div className="relative aspect-[16/10] w-full bg-[var(--bg-surface)]">
+                <Image
+                  src={modalImage}
+                  alt={`${modalProject.title} — ${modalViewLabel}`}
+                  fill
+                  sizes="90vw"
+                  className="object-contain"
+                />
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </section>
   );
 }
