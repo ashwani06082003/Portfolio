@@ -146,22 +146,8 @@ export const portfolioConfig = {
         "Tailwind CSS",
         "PostgreSQL",
       ],
-      coverImage: "/images/projects/tentsaas-superadmin.jpg",
-      gallery: [
-        {
-          label: "Super Admin",
-          image: "/images/projects/tentsaas-superadmin.jpg",
-          fit: "contain",
-          darkSurface: true,
-          caption: "Platform-wide tenant overview and audit log (fresh 1440×900 demo capture pending).",
-        },
-        {
-          label: "Multi-Event Booking",
-          image: "/images/projects/tentsaas-booking.jpg",
-          fit: "contain",
-          caption: "Multi-event rental booking workflow with live bill summary (fresh 1440×900 capture pending).",
-        },
-      ],
+      coverImage: "",
+      gallery: [],
       accentLabel: "MULTI-TENANT SAAS",
       featured: true,
       flagship: true,
@@ -452,6 +438,7 @@ export const portfolioConfig = {
       items: [
         { name: "Razorpay API", context: "E-Commerce & SaaS Wallet Billing" },
         { name: "Google OAuth", context: "Single Sign-On Authentication" },
+        // TODO(owner-verify): Confirm Google Looker Studio and ZIP Processing & 24h Auto-Wipe before production merge
         { name: "Google Looker Studio", context: "Embedded Business Analytics" },
         { name: "Automated Cron & File Ops", context: "ZIP Processing & 24h Auto-Wipe" },
       ],

@@ -5,7 +5,7 @@ import Image from "next/image";
 import { Maximize2 } from "lucide-react";
 
 interface BrowserFrameProps {
-  src: string;
+  src?: string;
   alt: string;
   domain: string;
   label?: string;
@@ -16,12 +16,15 @@ interface BrowserFrameProps {
   onExpand?: () => void;
   expandLabel?: string;
   darkSurface?: boolean;
+  placeholderTitle?: string;
+  placeholderNote?: string;
 }
 
 /**
  * Consistent editorial browser-window frame for real application screenshots.
- * Supports `cover` (for exact 16:10 captures) and `contain` (for ultra-wide
- * admin captures so headers/sidebars never get clipped).
+ * Supports `cover` (for exact 16:10 captures), `contain` (for ultra-wide
+ * admin captures so headers/sidebars never get clipped), and a clean honest
+ * placeholder when a screenshot is withheld pending clean recapture.
  */
 export function BrowserFrame({
   src,
@@ -35,12 +38,17 @@ export function BrowserFrame({
   onExpand,
   expandLabel,
   darkSurface = false,
+  placeholderTitle,
+  placeholderNote,
 }: BrowserFrameProps) {
+  const hasImage = Boolean(src);
   return (
     <div
-      onClick={onExpand}
+      onClick={hasImage ? onExpand : undefined}
       className={`group flex h-full w-full flex-col overflow-hidden rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] shadow-[0_14px_38px_-24px_rgba(17,17,17,0.16)] transition-shadow duration-300 ${
-        onExpand ? "cursor-pointer hover:shadow-[0_18px_44px_-22px_rgba(17,17,17,0.24)]" : ""
+        hasImage && onExpand
+          ? "cursor-pointer hover:shadow-[0_18px_44px_-22px_rgba(17,17,17,0.24)]"
+          : ""
       }`}
     >
       {/* Proportional Browser Chrome */}
@@ -70,31 +78,48 @@ export function BrowserFrame({
           darkSurface ? "bg-[#0d1117]" : "bg-[#f2f0ea]"
         }`}
       >
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          priority={priority}
-          sizes={sizes}
-          className={
-            fit === "contain"
-              ? "object-contain p-1.5 sm:p-2"
-              : "object-cover object-top transition-transform duration-500 group-hover:scale-[1.015]"
-          }
-        />
+        {hasImage ? (
+          <>
+            <Image
+              src={src!}
+              alt={alt}
+              fill
+              priority={priority}
+              sizes={sizes}
+              className={
+                fit === "contain"
+                  ? "object-contain p-1.5 sm:p-2"
+                  : "object-cover object-top transition-transform duration-500 group-hover:scale-[1.015]"
+              }
+            />
 
-        {onExpand && (
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onExpand();
-            }}
-            aria-label={expandLabel ?? `Inspect ${alt}`}
-            className="absolute right-3 bottom-3 inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-elevated)]/95 text-[var(--text-primary)] shadow-sm transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-          >
-            <Maximize2 className="h-4 w-4" />
-          </button>
+            {onExpand && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onExpand();
+                }}
+                aria-label={expandLabel ?? `Inspect ${alt}`}
+                className="absolute right-3 bottom-3 inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-elevated)]/95 text-[var(--text-primary)] shadow-sm transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              >
+                <Maximize2 className="h-4 w-4" />
+              </button>
+            )}
+          </>
+        ) : (
+          <div className="flex h-full w-full flex-col items-center justify-center px-6 text-center">
+            <span className="font-[family-name:var(--font-jetbrains)] text-[11px] uppercase tracking-[0.08em] text-[var(--accent)]">
+              Screenshot withheld for privacy
+            </span>
+            <p className="mt-2 font-[family-name:var(--font-manrope)] text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
+              {placeholderTitle ?? alt}
+            </p>
+            <p className="mt-2 max-w-md text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
+              {placeholderNote ??
+                "Clean 1440×900 demo capture pending replacement. No artificial or redacted mockups are shown."}
+            </p>
+          </div>
         )}
       </div>
     </div>

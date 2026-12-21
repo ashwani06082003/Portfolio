@@ -21,6 +21,7 @@ export function FlagshipShowcase({
   const gallery = project.gallery ?? [];
   const activeView = gallery[activeViewIdx];
   const src = activeView?.image ?? project.coverImage;
+  const hasImage = Boolean(src);
   const fit = activeView?.fit ?? "cover";
   const darkSurface = activeView?.darkSurface ?? false;
   const displayDomain = project.liveUrl
@@ -76,17 +77,21 @@ export function FlagshipShowcase({
       {/* Monumental Browser-Window Frame */}
       <div className="mt-6">
         <BrowserFrame
-          src={src}
+          src={src || undefined}
           alt={`${project.title} — ${activeView?.label ?? project.subtitle}`}
           domain={displayDomain}
-          label={activeView?.label}
+          label={activeView?.label ?? (hasImage ? undefined : "Capture Pending")}
           fit={fit}
           darkSurface={darkSurface}
           aspectClass="aspect-[16/10]"
           sizes="(max-width: 1200px) 100vw, 1200px"
           priority={priority}
-          onExpand={() => onOpenLightbox(project.id, activeViewIdx)}
+          onExpand={
+            hasImage ? () => onOpenLightbox(project.id, activeViewIdx) : undefined
+          }
           expandLabel={`Inspect ${project.title} (${activeView?.label ?? project.subtitle}) full screen`}
+          placeholderTitle={`${project.title} — ${project.subtitle}`}
+          placeholderNote="Previous captures were removed because they contained phone numbers and QA test rows. Clean 1440×900 demo screenshots will be added shortly."
         />
 
         {activeView?.caption && (
@@ -122,14 +127,16 @@ export function FlagshipShowcase({
               </span>
             )}
 
-            <button
-              type="button"
-              onClick={() => onOpenLightbox(project.id, activeViewIdx)}
-              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
-            >
-              <Maximize2 className="h-3.5 w-3.5" />
-              <span>Inspect full screen</span>
-            </button>
+            {hasImage && (
+              <button
+                type="button"
+                onClick={() => onOpenLightbox(project.id, activeViewIdx)}
+                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+              >
+                <Maximize2 className="h-3.5 w-3.5" />
+                <span>Inspect full screen</span>
+              </button>
+            )}
           </div>
         </div>
 

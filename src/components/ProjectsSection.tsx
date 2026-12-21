@@ -49,11 +49,16 @@ export function ProjectsSection() {
     (dir: -1 | 1) => {
       setLightbox((prev) => {
         if (!prev) return null;
-        const pool =
+        const pool = (
           activeFilter === "all"
             ? ALL_PROJECTS
-            : ALL_PROJECTS.filter((p) => p.category === activeFilter);
-        const targetPool = pool.length > 0 ? pool : ALL_PROJECTS;
+            : ALL_PROJECTS.filter((p) => p.category === activeFilter)
+        ).filter((p) => Boolean(p.coverImage || p.gallery?.length));
+        const targetPool =
+          pool.length > 0
+            ? pool
+            : ALL_PROJECTS.filter((p) => Boolean(p.coverImage || p.gallery?.length));
+        if (targetPool.length === 0) return null;
         const idx = targetPool.findIndex((p) => p.id === prev.projectId);
         const safeIdx = idx === -1 ? 0 : idx;
         const nextProject =
