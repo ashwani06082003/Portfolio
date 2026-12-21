@@ -22,20 +22,21 @@ export function AdditionalProjectCard({
 
   if (lead) {
     return (
-      <article className="grid grid-cols-1 gap-6 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-5 sm:p-6 lg:grid-cols-12 lg:items-center lg:gap-8">
-        <div className="lg:col-span-7">
+      <article className="grid grid-cols-1 overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] lg:grid-cols-12 lg:items-stretch transition-colors duration-200 hover:border-[var(--border-strong)]">
+        <div className="lg:col-span-7 lg:border-r lg:border-[var(--border-subtle)]">
           <BrowserFrame
             src={project.coverImage}
             alt={`${project.title} — ${project.subtitle}`}
             domain={displayDomain}
             aspectClass="aspect-[16/10]"
-            sizes="(max-width: 1024px) 100vw, 660px"
+            sizes="(max-width: 1024px) 100vw, 680px"
+            flush
             onExpand={() => onOpenLightbox(project.id, 0)}
             expandLabel={`Inspect ${project.title} screenshot`}
           />
         </div>
 
-        <div className="lg:col-span-5 flex flex-col justify-between gap-5">
+        <div className="lg:col-span-5 flex flex-col justify-between gap-5 p-5 sm:p-6 lg:p-7">
           <div>
             <p className="font-[family-name:var(--font-jetbrains)] text-[11px] uppercase tracking-[0.06em] text-[var(--accent)]">
               {project.index} · {project.accentLabel}
@@ -105,20 +106,21 @@ export function AdditionalProjectCard({
   }
 
   return (
-    <article className="flex h-full flex-col rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-5 sm:p-6 transition-colors duration-200 hover:border-[var(--border-strong)]">
-      {/* Consistent 16:10 Browser Frame */}
+    <article className="flex h-full flex-col overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] transition-colors duration-200 hover:border-[var(--border-strong)]">
+      {/* Flush Edge-to-Edge 16:10 Browser Frame */}
       <BrowserFrame
         src={project.coverImage}
         alt={`${project.title} — ${project.subtitle}`}
         domain={displayDomain}
         aspectClass="aspect-[16/10]"
         sizes="(max-width: 768px) 100vw, 560px"
+        flush
         onExpand={() => onOpenLightbox(project.id, 0)}
         expandLabel={`Inspect ${project.title} screenshot`}
       />
 
       {/* Consistent Card Body */}
-      <div className="mt-5 flex flex-1 flex-col">
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
         <div className="flex items-center justify-between gap-2">
           <span className="font-[family-name:var(--font-jetbrains)] text-[11px] uppercase tracking-[0.06em] text-[var(--accent)]">
             {project.index} · {project.accentLabel}

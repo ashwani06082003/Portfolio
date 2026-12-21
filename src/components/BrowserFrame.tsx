@@ -18,6 +18,7 @@ interface BrowserFrameProps {
   darkSurface?: boolean;
   placeholderTitle?: string;
   placeholderNote?: string;
+  flush?: boolean;
 }
 
 /**
@@ -40,16 +41,21 @@ export function BrowserFrame({
   darkSurface = false,
   placeholderTitle,
   placeholderNote,
+  flush = false,
 }: BrowserFrameProps) {
   const hasImage = Boolean(src);
   return (
     <div
       onClick={hasImage ? onExpand : undefined}
-      className={`group flex h-full w-full flex-col overflow-hidden rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] shadow-[0_14px_38px_-24px_rgba(17,17,17,0.16)] transition-shadow duration-300 ${
-        hasImage && onExpand
-          ? "cursor-pointer hover:shadow-[0_18px_44px_-22px_rgba(17,17,17,0.24)]"
-          : ""
-      }`}
+      className={`group flex h-full w-full flex-col overflow-hidden bg-[var(--bg-elevated)] transition-shadow duration-300 ${
+        flush
+          ? "border-b border-[var(--border-subtle)]"
+          : `rounded-lg border border-[var(--border-strong)] shadow-[0_14px_38px_-24px_rgba(17,17,17,0.16)] ${
+              hasImage && onExpand
+                ? "hover:shadow-[0_18px_44px_-22px_rgba(17,17,17,0.24)]"
+                : ""
+            }`
+      } ${hasImage && onExpand ? "cursor-pointer" : ""}`}
     >
       {/* Proportional Browser Chrome */}
       <div className="flex h-9 shrink-0 items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5">
