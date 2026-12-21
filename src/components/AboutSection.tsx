@@ -1,6 +1,8 @@
 import React from "react";
-import { Download } from "lucide-react";
+import { Database, Download, Layers, LayoutGrid, Server } from "lucide-react";
 import { portfolioConfig } from "@/data/portfolio";
+
+const FOCUS_ICONS = [Server, Layers, LayoutGrid, Database];
 
 export function AboutSection() {
   return (
@@ -52,17 +54,23 @@ export function AboutSection() {
             </div>
 
             <ul className="mt-5 border-t border-[var(--border-subtle)]">
-              {portfolioConfig.person.aboutInterests.map((interest, idx) => (
-                <li
-                  key={interest}
-                  className="flex items-baseline gap-3.5 border-b border-[var(--border-subtle)] py-3.5 text-sm text-[var(--text-primary)]"
-                >
-                  <span className="font-[family-name:var(--font-jetbrains)] text-[11px] text-[var(--accent)] tabular-nums">
-                    0{idx + 1}
-                  </span>
-                  <span>{interest}</span>
-                </li>
-              ))}
+              {portfolioConfig.person.aboutInterests.map((interest, idx) => {
+                const Icon = FOCUS_ICONS[idx] ?? Server;
+                return (
+                  <li
+                    key={interest}
+                    className="flex items-center gap-3.5 border-b border-[var(--border-subtle)] py-3.5 text-sm text-[var(--text-primary)]"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[var(--accent-soft)] text-[var(--accent)]"
+                    >
+                      <Icon className="h-4 w-4" />
+                    </span>
+                    <span>{interest}</span>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>
