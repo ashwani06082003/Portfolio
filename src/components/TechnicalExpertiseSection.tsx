@@ -95,31 +95,6 @@ export function TechnicalExpertiseSection() {
             ))}
           </div>
         </div>
-
-        {/* Consolidated 4-Column Capabilities Strip */}
-        <div className="mt-14 border-t border-[var(--border-subtle)] pt-12">
-          <p className="font-[family-name:var(--font-jetbrains)] text-[11px] uppercase tracking-[0.08em] text-[var(--text-muted)]">
-            Core Engineering Disciplines
-          </p>
-          <div className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {portfolioConfig.capabilities.map((cap) => (
-              <article key={cap.index} className="flex flex-col">
-                <span className="font-[family-name:var(--font-jetbrains)] text-[11px] text-[var(--accent)] tabular-nums">
-                  {cap.index}
-                </span>
-                <h3 className="mt-2 font-[family-name:var(--font-manrope)] text-base font-semibold text-[var(--text-primary)]">
-                  {cap.title}
-                </h3>
-                <p className="mt-2 text-xs leading-[1.6] text-[var(--text-secondary)]">
-                  {cap.description}
-                </p>
-                <p className="mt-3 font-[family-name:var(--font-jetbrains)] text-[11px] text-[var(--text-muted)]">
-                  {cap.deliverables.join(" · ")}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );

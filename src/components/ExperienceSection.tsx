@@ -1,12 +1,6 @@
 import React from "react";
 import { portfolioConfig } from "@/data/portfolio";
 
-const OUTCOMES = [
-  { value: "10", label: "Documented production & private platforms" },
-  { value: "Full-Stack", label: "ASP.NET Core / MVC, C#, SQL Server & Next.js" },
-  { value: "End-to-End", label: "Auth, Razorpay billing & admin workflows" },
-];
-
 export function ExperienceSection() {
   const primaryExp = portfolioConfig.experience[0];
 
@@ -33,20 +27,6 @@ export function ExperienceSection() {
             Building and maintaining live web applications, order management
             systems, and SQL-backed portals in production.
           </p>
-        </div>
-
-        {/* Clean Ruled Summary Strip */}
-        <div className="mt-10 grid grid-cols-1 gap-6 border-y border-[var(--border-subtle)] py-6 sm:grid-cols-3">
-          {OUTCOMES.map((item) => (
-            <div key={item.label} className="flex flex-col gap-1">
-              <span className="font-[family-name:var(--font-manrope)] text-2xl sm:text-3xl font-bold tracking-tight text-[var(--accent)] tabular-nums">
-                {item.value}
-              </span>
-              <span className="text-xs text-[var(--text-secondary)]">
-                {item.label}
-              </span>
-            </div>
-          ))}
         </div>
 
         {/* Open-Canvas Hairline Timeline */}
