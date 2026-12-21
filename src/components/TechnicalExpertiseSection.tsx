@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { portfolioConfig, TechCategory } from "@/data/portfolio";
+import { TechIcon } from "@/components/TechIcon";
 
 export function TechnicalExpertiseSection() {
   const [activeCategoryId, setActiveCategoryId] = useState<TechCategory["id"]>("backend");
@@ -77,20 +78,20 @@ export function TechnicalExpertiseSection() {
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-x-10 border-t border-[var(--border-subtle)] sm:grid-cols-2 lg:grid-cols-3">
-            {activeCategory.items.map((item, idx) => (
+            {activeCategory.items.map((item) => (
               <div
                 key={item.name}
-                className="border-b border-[var(--border-subtle)] py-4"
+                className="flex items-start gap-3.5 border-b border-[var(--border-subtle)] py-4"
               >
-                <span className="font-[family-name:var(--font-jetbrains)] text-[11px] text-[var(--text-muted)] tabular-nums">
-                  0{idx + 1}
-                </span>
-                <p className="mt-1 font-[family-name:var(--font-manrope)] text-[15px] font-semibold text-[var(--text-primary)]">
-                  {item.name}
-                </p>
-                <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-                  {item.context}
-                </p>
+                <TechIcon name={item.name} />
+                <div className="min-w-0">
+                  <p className="font-[family-name:var(--font-manrope)] text-[15px] font-semibold text-[var(--text-primary)]">
+                    {item.name}
+                  </p>
+                  <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+                    {item.context}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
