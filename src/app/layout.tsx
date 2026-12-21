@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Manrope } from "next/font/google";
 import { portfolioConfig } from "@/data/portfolio";
 import "./globals.css";
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
+  weight: ["500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -30,12 +29,18 @@ export const metadata: Metadata = {
   description: portfolioConfig.seo.description,
   keywords: [
     "Full-Stack Developer",
-    "Next.js Developer",
-    "TypeScript",
-    "SaaS Engineering",
-    "Backend Systems",
-    "AI Automation",
-    "Software Engineer Portfolio",
+    ".NET Developer",
+    "ASP.NET Core",
+    "ASP.NET MVC",
+    "C#",
+    "SQL Server",
+    "MSSQL",
+    "SaaS Architecture",
+    "Business Applications",
+    "Database Engineering",
+    "Next.js",
+    "React",
+    "Ashwani Dwivedi",
   ],
   authors: [{ name: portfolioConfig.person.fullName }],
   openGraph: {
@@ -61,7 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${instrumentSerif.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${manrope.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] antialiased selection:bg-[var(--accent)] selection:text-[var(--on-accent)]">
         {children}

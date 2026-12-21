@@ -3,24 +3,23 @@
 :root {
   --bg-primary: #f6f4ee;
   --bg-elevated: #ffffff;
-  --bg-surface: #ece8df;
+  --bg-subtle: #efece4;
   --text-primary: #111111;
-  --text-secondary: #57534e;
-  --text-muted: #6b655d;
-  --accent: #1b4332;
-  --accent-hover: #143225;
-  --accent-soft: rgba(27, 67, 50, 0.08);
-  --accent-border: rgba(27, 67, 50, 0.25);
+  --text-secondary: #696963;
+  --text-muted: #54544f;
+  --accent: #315b50;
+  --accent-hover: #24453c;
+  --accent-soft: rgba(49, 91, 80, 0.08);
   --on-accent: #ffffff;
-  --border-subtle: rgba(17, 17, 17, 0.1);
-  --border-strong: rgba(17, 17, 17, 0.22);
+  --border-subtle: #dcd8ce;
+  --border-strong: #c6c0b4;
 }
 
 @theme inline {
   --color-background: var(--bg-primary);
   --color-foreground: var(--text-primary);
   --color-accent: var(--accent);
-  --font-serif: var(--font-instrument-serif);
+  --font-display: var(--font-manrope);
   --font-sans: var(--font-inter);
   --font-mono: var(--font-jetbrains);
 }
@@ -73,18 +72,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(17, 17, 17, 0.2);
+  background: #c6c0b4;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent);
-}
-
-/* Split-text line mask helper */
-.split-line-mask {
-  overflow: hidden;
-  display: block;
 }
 
 /* Accessible focus ring */

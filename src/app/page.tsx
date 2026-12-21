@@ -1,11 +1,9 @@
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
-import { KineticMarquee } from "@/components/KineticMarquee";
-import { SelectedWorkSection } from "@/components/SelectedWorkSection";
+import { ProjectsSection } from "@/components/ProjectsSection";
 import { AboutSection } from "@/components/AboutSection";
-import { TechStackSection } from "@/components/TechStackSection";
-import { CapabilitiesSection } from "@/components/CapabilitiesSection";
+import { TechnicalExpertiseSection } from "@/components/TechnicalExpertiseSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { ResearchEducationSection } from "@/components/ResearchEducationSection";
 import { ContactSection } from "@/components/ContactSection";
@@ -17,11 +15,9 @@ export default function HomePage() {
       <Navbar />
       <main id="main-content" className="relative z-10">
         <HeroSection />
-        <KineticMarquee />
-        <SelectedWorkSection />
+        <ProjectsSection />
         <AboutSection />
-        <TechStackSection />
-        <CapabilitiesSection />
+        <TechnicalExpertiseSection />
         <ExperienceSection />
         <ResearchEducationSection />
         <ContactSection />

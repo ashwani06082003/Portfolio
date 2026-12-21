@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Download, Menu, X } from "lucide-react";
 import { portfolioConfig } from "@/data/portfolio";
 import { useSmoothScroll } from "@/components/SmoothScrollProvider";
-import { MagneticButton } from "@/components/MagneticButton";
+import { ActionButton } from "@/components/ActionButton";
 
 export function Navbar() {
   const { scrollTo, subscribeScroll } = useSmoothScroll();
@@ -74,34 +74,25 @@ export function Navbar() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 py-3.5 ${
           scrolled
-            ? "bg-[var(--bg-primary)]/92 backdrop-blur-md border-b border-[var(--border-subtle)]"
-            : "bg-[var(--bg-primary)]/85 backdrop-blur-sm border-b border-transparent"
+            ? "bg-[var(--bg-primary)]/95 backdrop-blur-md border-b border-[var(--border-subtle)]"
+            : "bg-[var(--bg-primary)]/90 backdrop-blur-sm border-b border-transparent"
         }`}
       >
-        <div className="mx-auto flex max-w-[1320px] items-center justify-between px-5 sm:px-8 lg:px-12">
-          {/* Left: Brand & Quiet Availability */}
-          <div className="flex items-center gap-4">
-            <a
-              href="#top"
-              onClick={(e) => handleNavClick(e, "#top")}
-              className="font-[family-name:var(--font-instrument-serif)] text-2xl tracking-tight text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors"
-              aria-label="Back to top"
-            >
-              {portfolioConfig.person.brandMark}
-            </a>
-
-            {portfolioConfig.person.availability.available && (
-              <div className="hidden sm:inline-flex items-center gap-2 whitespace-nowrap text-xs text-[var(--text-secondary)]">
-                <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
-                <span>{portfolioConfig.person.availability.label}</span>
-              </div>
-            )}
-          </div>
+        <div className="mx-auto flex max-w-[1200px] items-center justify-between px-5 sm:px-8 lg:px-10">
+          {/* Left: Clean Wordmark */}
+          <a
+            href="#top"
+            onClick={(e) => handleNavClick(e, "#top")}
+            className="font-[family-name:var(--font-manrope)] text-lg font-bold tracking-[-0.025em] text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors whitespace-nowrap"
+            aria-label="Back to top"
+          >
+            {portfolioConfig.person.fullName}
+          </a>
 
           {/* Center/Right: Desktop Navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-8"
+            className="hidden lg:flex items-center gap-7"
           >
             {portfolioConfig.navLinks.map((link) => {
               const isActive = activeHref === link.href;
@@ -127,16 +118,16 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Right: Unified Book a Call CTA + Mobile Trigger */}
+          {/* Right: Resume CTA (strictly hidden below 640px) + Mobile Trigger */}
           <div className="flex items-center gap-3">
-            <MagneticButton
-              href="#contact"
-              onClick={(e) => handleNavClick(e, "#contact")}
-              className="hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap rounded-md bg-[var(--accent)] px-4 py-2 text-xs font-medium text-[var(--on-accent)] hover:bg-[var(--accent-hover)]"
+            <ActionButton
+              href={portfolioConfig.person.cvUrl}
+              download
+              className="hidden sm:inline-flex gap-1.5 whitespace-nowrap rounded-md border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-2 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
-              <span>Book a Call</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </MagneticButton>
+              <Download className="h-3.5 w-3.5" />
+              <span>Resume</span>
+            </ActionButton>
 
             <button
               type="button"
@@ -154,7 +145,7 @@ export function Navbar() {
           </div>
         </div>
 
-        {/* Hairline Scroll Progress Bar */}
+        {/* Hairline Scroll Progress Indicator */}
         <div
           aria-hidden="true"
           className="absolute bottom-0 left-0 right-0 h-[2px] bg-transparent overflow-hidden"
@@ -167,7 +158,7 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* Mobile Fullscreen Drawer */}
+      {/* Mobile Drawer */}
       {mobileOpen && (
         <div
           role="dialog"
@@ -175,52 +166,47 @@ export function Navbar() {
           aria-label="Mobile Navigation"
           className="fixed inset-0 z-40 flex flex-col justify-between bg-[var(--bg-primary)] px-6 pt-24 pb-10 lg:hidden"
         >
-          <div className="flex flex-col gap-5">
-            {portfolioConfig.person.availability.available && (
-              <div className="inline-flex w-fit items-center gap-2 text-xs text-[var(--text-secondary)]">
-                <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
-                <span>{portfolioConfig.person.availability.label}</span>
-              </div>
-            )}
+          <div className="flex flex-col gap-4">
+            <p className="font-[family-name:var(--font-jetbrains)] text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+              {portfolioConfig.person.location}
+            </p>
 
-            <nav className="flex flex-col mt-2 border-t border-[var(--border-subtle)]">
+            <nav className="flex flex-col border-t border-[var(--border-subtle)]">
               {portfolioConfig.navLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className={`flex items-baseline justify-between border-b border-[var(--border-subtle)] py-4 font-[family-name:var(--font-instrument-serif)] text-4xl transition-colors ${
+                  className={`flex items-center justify-between border-b border-[var(--border-subtle)] py-4 font-[family-name:var(--font-manrope)] text-2xl font-semibold transition-colors ${
                     activeHref === link.href
-                      ? "text-[var(--accent)] italic"
+                      ? "text-[var(--accent)]"
                       : "text-[var(--text-primary)] hover:text-[var(--accent)]"
                   }`}
                 >
                   <span>{link.label}</span>
+                  <ArrowUpRight className="h-4 w-4 opacity-50" />
                 </a>
               ))}
             </nav>
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-3">
             <a
-              href="#contact"
-              onClick={(e) => handleNavClick(e, "#contact")}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[var(--accent)] px-6 py-3.5 text-sm font-medium text-[var(--on-accent)] hover:bg-[var(--accent-hover)]"
+              href={portfolioConfig.person.cvUrl}
+              download
+              className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[var(--accent)] px-5 py-3.5 text-sm font-medium text-[var(--on-accent)] hover:bg-[var(--accent-hover)]"
             >
-              <span>Book a 15-Min Build Call</span>
-              <ArrowUpRight className="h-4 w-4" />
+              <Download className="h-4 w-4" />
+              <span>Download Resume (PDF)</span>
             </a>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
-              <span>{portfolioConfig.person.location}</span>
-              <a
-                href={`mailto:${portfolioConfig.person.email}`}
-                className="inline-flex items-center gap-1 text-[var(--text-primary)] hover:text-[var(--accent)]"
-              >
-                <span>{portfolioConfig.person.email}</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-            </div>
+            <a
+              href={`mailto:${portfolioConfig.person.email}`}
+              className="inline-flex w-full items-center justify-center gap-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--accent)]"
+            >
+              <span>{portfolioConfig.person.email}</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
           </div>
         </div>
       )}

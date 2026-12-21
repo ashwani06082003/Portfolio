@@ -1,6 +1,9 @@
 export interface ProjectGalleryView {
   label: string;
   image: string;
+  fit?: "cover" | "contain";
+  darkSurface?: boolean;
+  caption?: string;
 }
 
 export interface ProjectItem {
@@ -11,6 +14,7 @@ export interface ProjectItem {
   subtitle: string;
   description: string;
   contribution: string;
+  highlights?: string[];
   status: string;
   techStack: string[];
   githubUrl?: string;
@@ -19,6 +23,7 @@ export interface ProjectItem {
   gallery?: ProjectGalleryView[];
   accentLabel: string;
   featured?: boolean;
+  flagship?: boolean;
 }
 
 export interface TechCategory {
@@ -63,29 +68,29 @@ export const portfolioConfig = {
     name: "Ashwani",
     fullName: "Ashwani Dwivedi",
     brandMark: "AD.",
-    role: "Full-Stack & .NET Developer",
+    role: "Full-Stack .NET & SaaS Developer",
     headline: [
-      "Custom Booking &",
-      "Business CRMs,",
-      "shipped in 5–7 days.",
+      "Full-Stack Developer building",
+      ".NET platforms, SaaS architectures",
+      "& database-driven business apps.",
     ],
     tagline:
-      "I build branded ASP.NET Core and SQL Server booking systems and lead CRMs for clinics, study-abroad consultants, and ad agencies — without monthly SaaS fees.",
+      "Specialising in ASP.NET Core, ASP.NET MVC, C#, SQL Server, and Next.js — building reliable production software for multi-tenant platforms, e-commerce operations, and business workflows.",
     aboutIntro:
-      "I enjoy working across the full software lifecycle — from responsive React, Next.js, Tailwind CSS, and Bootstrap 5 interfaces to reliable ASP.NET Core MVC backends, ADO.NET / SQL Server stored procedures, and multi-tenant SaaS architectures.",
+      "I work across the full software lifecycle — from responsive React, Next.js, Tailwind CSS, and Bootstrap 5 interfaces to reliable ASP.NET Core MVC backends, ADO.NET / SQL Server stored procedures, and multi-tenant SaaS architectures.",
     aboutPhilosophy:
-      "Production software demands clarity, speed, and reliability. Whether optimizing MSSQL queries to cut database round-trips by 60%, building Razorpay-backed billing and inventory engines, or shipping practical admin dashboards, I focus on maintainable code and measurable speed.",
+      "Production software demands clarity, speed, and maintainability. Whether writing transactional MSSQL stored procedures, integrating Razorpay billing and inventory workflows, or building practical admin dashboards, I focus on clean code and dependable delivery.",
     aboutInterests: [
-      ".NET Core & ASP.NET MVC Architecture",
-      "Multi-Tenant SaaS & Admin Panels",
-      "Next.js, React & Modern UI Systems",
-      "SQL Query Optimization (MSSQL / MySQL / PostgreSQL)",
+      "ASP.NET Core, MVC & .NET Framework 4.8",
+      "Multi-Tenant SaaS & Admin Dashboards",
+      "Next.js, React & TypeScript UIs",
+      "SQL Query & Stored Procedure Design (MSSQL / PostgreSQL / MySQL)",
     ],
     location: "Lucknow, India",
     timezone: "IST (UTC+5:30)",
     availability: {
       available: true,
-      label: "Available for Custom Builds",
+      label: "Available for Full-Stack & .NET Opportunities",
     },
     email: "bhanuking0786@gmail.com",
     web3formsKey: "6137a9c7-b292-44ac-a7d6-850ee4364194",
@@ -112,7 +117,7 @@ export const portfolioConfig = {
   navLinks: [
     { label: "Work", href: "#work" },
     { label: "About", href: "#about" },
-    { label: "Stack", href: "#stack" },
+    { label: "Expertise", href: "#expertise" },
     { label: "Experience", href: "#experience" },
     { label: "Contact", href: "#contact" },
   ],
@@ -128,7 +133,12 @@ export const portfolioConfig = {
         "A multi-tenant SaaS platform built for event rental businesses, featuring a Super Admin Platform Command Center, Tenant Owner Dashboard, live inventory allocation, and multi-event booking workflows.",
       contribution:
         "Architected and built the multi-tenant portal, SuperAdmin impersonation, real-time godown dispatch & return tracking, and multi-event booking engine.",
-      status: "SaaS Platform",
+      highlights: [
+        "Multi-tenant workspace isolation with SuperAdmin impersonation and platform audit trail",
+        "Real-time godown dispatch, return tracking, and live stock availability checks",
+        "Multi-event booking builder supporting Haldi, Barat, and Reception schedules in one invoice",
+      ],
+      status: "Private SaaS",
       techStack: [
         "Next.js",
         "React",
@@ -141,18 +151,20 @@ export const portfolioConfig = {
         {
           label: "Super Admin",
           image: "/images/projects/tentsaas-superadmin.jpg",
-        },
-        {
-          label: "Owner Dashboard",
-          image: "/images/projects/tentsaas-owner.jpg",
+          fit: "contain",
+          darkSurface: true,
+          caption: "Platform-wide tenant overview and audit log (fresh 1440×900 demo capture pending).",
         },
         {
           label: "Multi-Event Booking",
           image: "/images/projects/tentsaas-booking.jpg",
+          fit: "contain",
+          caption: "Multi-event rental booking workflow with live bill summary (fresh 1440×900 capture pending).",
         },
       ],
       accentLabel: "MULTI-TENANT SAAS",
       featured: true,
+      flagship: true,
     },
     {
       id: "edigitronix",
@@ -163,7 +175,12 @@ export const portfolioConfig = {
       description:
         "Full-stack electronics & IoT components e-commerce platform paired with a custom enterprise admin panel for revenue analytics, order management, live SKU inventory ledgers, and automated shipping.",
       contribution:
-        "Engineered the storefront, Razorpay checkout, C# business logic, optimized MSSQL stored procedures, and the full Admin OMS, Inventory Ledger, and Customer Management modules.",
+        "Engineered the storefront, Razorpay checkout, C# business logic, MSSQL stored procedures, and the Admin OMS, Inventory Ledger, and Customer Management modules.",
+      highlights: [
+        "End-to-end Razorpay checkout integrated with C# business logic and transactional MSSQL procedures",
+        "Admin OMS tracking revenue trends, pending dispatch queues, shipments, and inventory risk",
+        "Master SKU inventory ledger with on-hand / reserved / in-transit counts and Excel/PDF export",
+      ],
       status: "Live Production",
       techStack: [
         "ASP.NET MVC",
@@ -178,18 +195,28 @@ export const portfolioConfig = {
       liveUrl: "https://edigitronix.com/",
       coverImage: "/images/projects/edigitronix.png",
       gallery: [
-        { label: "Live Storefront", image: "/images/projects/edigitronix.png" },
+        {
+          label: "Live Storefront",
+          image: "/images/projects/edigitronix.png",
+          fit: "cover",
+          caption: "Production electronics & IoT storefront at edigitronix.com.",
+        },
         {
           label: "Admin Dashboard",
           image: "/images/projects/edigitronix-admin.jpg",
+          fit: "contain",
+          caption: "Revenue analytics, order queue, and fulfillment monitoring panel.",
         },
         {
           label: "Inventory Ledger",
           image: "/images/projects/edigitronix-inventory.jpg",
+          fit: "contain",
+          caption: "Master SKU stock ledger with live quantity adjustments and exports.",
         },
       ],
       accentLabel: "E-COMMERCE & OMS",
       featured: true,
+      flagship: true,
     },
     {
       id: "eduluiza",
@@ -201,6 +228,11 @@ export const portfolioConfig = {
         "An educational platform and custom Executive SaaS CMS enabling real-time telemetry, visual page block editing, course & instructor management, and demo booking CRM.",
       contribution:
         "Built the responsive academy frontend and the Executive SaaS Admin CMS with SQL Server audit trails, role-based privileges, and dynamic visual page blocks.",
+      highlights: [
+        "Role-based Executive SaaS CMS backed by SQL Server audit trails and dynamic page blocks",
+        "Course, instructor, and demo-booking CRM workflows managed from one portal",
+        "Responsive academy frontend built with ASP.NET Core Razor Pages and AJAX",
+      ],
       status: "Live Production",
       techStack: [
         "ASP.NET Core",
@@ -213,11 +245,16 @@ export const portfolioConfig = {
       liveUrl: "https://eduluiza.com/",
       coverImage: "/images/projects/eduluiza.png",
       gallery: [
-        { label: "Live Website", image: "/images/projects/eduluiza.png" },
-        { label: "Executive CMS", image: "/images/projects/eduluiza-admin.jpg" },
+        {
+          label: "Live Website",
+          image: "/images/projects/eduluiza.png",
+          fit: "cover",
+          caption: "Public academy site at eduluiza.com (CMS screenshot removed pending clean 1440×900 recapture).",
+        },
       ],
       accentLabel: "EDTECH & SAAS CMS",
       featured: true,
+      flagship: true,
     },
     {
       id: "webdigitronix",
@@ -374,7 +411,7 @@ export const portfolioConfig = {
       description:
         "Building production server-side architectures, APIs, and business engines with .NET and modern runtimes.",
       items: [
-        { name: "C# & .NET Core (4.8 – 10)", context: "Core Business Engines & APIs" },
+        { name: "C#, .NET Framework 4.8 & ASP.NET Core", context: "Core Business Engines & APIs" },
         { name: "ASP.NET MVC & Razor Pages", context: "Full-Stack Web Applications" },
         { name: "ADO.NET", context: "High-Performance Data Access" },
         { name: "Node.js", context: "JavaScript Backend Services" },
@@ -404,7 +441,7 @@ export const portfolioConfig = {
         { name: "MS SQL Server (MSSQL)", context: "Stored Procedures & Query Tuning" },
         { name: "PostgreSQL", context: "Multi-Tenant SaaS Persistence" },
         { name: "MySQL", context: "Relational Web Applications" },
-        { name: "SSMS & Query Optimization", context: "~60% Round-Trip Reduction" },
+        { name: "SSMS & Query Optimization", context: "Stored Procedure & Index Tuning" },
       ],
     },
     {
@@ -451,7 +488,7 @@ export const portfolioConfig = {
       description:
         "Architecting C# business engines, REST APIs, ASP.NET Identity authentication, and optimized MSSQL / PostgreSQL / MySQL database layers.",
       deliverables: [
-        ".NET Core 4.8–10 & C#",
+        ".NET Framework 4.8 & ASP.NET Core",
         "Stored Procedures & ADO.NET",
         "Auth & Security Flows",
       ],
@@ -491,7 +528,7 @@ export const portfolioConfig = {
       summary:
         "Engineering production web platforms, multi-tenant SaaS command centers, and high-throughput e-commerce OMS systems for agency and business clients.",
       highlights: [
-        "Optimized MSSQL stored procedures and ADO.NET queries, reducing database round-trips by ~60%.",
+        "Tuned MSSQL stored procedures and ADO.NET data-access layers for live client applications.",
         "Implemented ASP.NET Identity and Google OAuth authentication across multiple live client portals.",
         "Architected and launched production platforms including Edigitronix, Eduluiza, Webdigitronix, and licensed healthcare & institutional portals.",
         "Delivered mobile-responsive Bootstrap 5 & Next.js interfaces with end-to-end production reliability.",

@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { ArrowUpRight, Check, Copy, Loader2, Send } from "lucide-react";
 import { portfolioConfig } from "@/data/portfolio";
-import { MagneticButton } from "@/components/MagneticButton";
+import { ActionButton } from "@/components/ActionButton";
 
 export function ContactSection() {
   const [copied, setCopied] = useState(false);
@@ -90,38 +90,40 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative border-t border-[var(--border-subtle)] py-20 lg:py-28"
+      aria-labelledby="contact-heading"
+      className="border-t border-[var(--border-subtle)] py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10">
+        <p className="font-[family-name:var(--font-jetbrains)] text-xs uppercase tracking-[0.08em] text-[var(--accent)]">
           Contact
         </p>
 
-        <h2 className="contact-reveal mt-3 font-[family-name:var(--font-instrument-serif)] text-[clamp(2.6rem,6vw,5rem)] font-normal leading-[1.02] tracking-tight text-[var(--text-primary)]">
-          Let&apos;s build something{" "}
-          <span className="italic text-[var(--accent)]">
-            useful together.
-          </span>
+        <h2
+          id="contact-heading"
+          className="mt-2 max-w-3xl font-[family-name:var(--font-manrope)] text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[var(--text-primary)]"
+        >
+          Let&apos;s discuss a role, system, or{" "}
+          <span className="text-[var(--accent)]">project build.</span>
         </h2>
 
         <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Left: Direct Email & Socials */}
-          <div className="contact-reveal lg:col-span-5 flex flex-col justify-between gap-8">
+          {/* Left: Direct Email & Social Links */}
+          <div className="lg:col-span-5 flex flex-col justify-between gap-8">
             <div>
-              <p className="text-base leading-relaxed text-[var(--text-secondary)]">
-                Available for custom booking and CRM builds, clinic and agency
-                websites, and full-stack .NET or Next.js projects. Book a quick
-                15-minute call or send your brief here.
+              <p className="text-[15px] leading-[1.65] text-[var(--text-secondary)]">
+                Open to Full-Stack &amp; .NET engineering roles, SaaS
+                architecture work, and custom business application builds. Reach
+                out directly or send a short brief using the form.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <MagneticButton
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <ActionButton
                   href={`mailto:${portfolioConfig.person.email}`}
-                  className="gap-2 rounded-md bg-[var(--accent)] px-5 py-3 text-sm font-medium text-[var(--on-accent)] hover:bg-[var(--accent-hover)]"
+                  className="inline-flex gap-2 rounded-md bg-[var(--accent)] px-5 py-3 text-sm font-medium text-[var(--on-accent)] hover:bg-[var(--accent-hover)]"
                 >
                   <span>{portfolioConfig.person.email}</span>
                   <ArrowUpRight className="h-4 w-4" />
-                </MagneticButton>
+                </ActionButton>
 
                 <button
                   type="button"
@@ -145,7 +147,7 @@ export function ContactSection() {
             </div>
 
             <div className="border-t border-[var(--border-subtle)] pt-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">
+              <p className="font-[family-name:var(--font-jetbrains)] text-[11px] uppercase tracking-[0.08em] text-[var(--text-muted)]">
                 Profiles
               </p>
               <div className="mt-4 flex flex-wrap gap-3">
@@ -165,15 +167,15 @@ export function ContactSection() {
             </div>
           </div>
 
-          {/* Right: Contact Form (Web3Forms payload unchanged) */}
-          <div className="contact-reveal lg:col-span-7">
-            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-8 shadow-[0_12px_36px_-24px_rgba(17,17,17,0.16)]">
+          {/* Right: Contact Form (Web3Forms payload & botcheck untouched) */}
+          <div className="lg:col-span-7">
+            <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-8 shadow-[0_12px_34px_-24px_rgba(17,17,17,0.14)]">
               {status === "success" ? (
                 <div className="flex flex-col items-start gap-4 py-8">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-md bg-[var(--accent-soft)] text-[var(--accent)]">
                     <Check className="h-5 w-5" />
                   </span>
-                  <h3 className="font-[family-name:var(--font-instrument-serif)] text-3xl text-[var(--text-primary)]">
+                  <h3 className="font-[family-name:var(--font-manrope)] text-2xl font-bold text-[var(--text-primary)]">
                     Message sent
                   </h3>
                   <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -218,7 +220,7 @@ export function ContactSection() {
                     <div>
                       <label
                         htmlFor="contact-name"
-                        className="block text-xs font-medium text-[var(--text-secondary)]"
+                        className="block text-xs font-medium text-[var(--text-muted)]"
                       >
                         Your Name
                       </label>
@@ -231,13 +233,13 @@ export function ContactSection() {
                           setFormData({ ...formData, name: e.target.value })
                         }
                         placeholder="Jane Doe"
-                        className="mt-1.5 w-full rounded-md border border-[var(--border-strong)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:bg-[var(--bg-elevated)] focus:outline-none"
+                        className="mt-1.5 w-full rounded-md border border-[var(--border-strong)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:border-[var(--accent)] focus:bg-[var(--bg-elevated)] focus:outline-none"
                       />
                     </div>
                     <div>
                       <label
                         htmlFor="contact-email"
-                        className="block text-xs font-medium text-[var(--text-secondary)]"
+                        className="block text-xs font-medium text-[var(--text-muted)]"
                       >
                         Email Address
                       </label>
@@ -250,7 +252,7 @@ export function ContactSection() {
                           setFormData({ ...formData, email: e.target.value })
                         }
                         placeholder="jane@company.com"
-                        className="mt-1.5 w-full rounded-md border border-[var(--border-strong)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:bg-[var(--bg-elevated)] focus:outline-none"
+                        className="mt-1.5 w-full rounded-md border border-[var(--border-strong)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:border-[var(--accent)] focus:bg-[var(--bg-elevated)] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -258,9 +260,9 @@ export function ContactSection() {
                   <div>
                     <label
                       htmlFor="contact-message"
-                      className="block text-xs font-medium text-[var(--text-secondary)]"
+                      className="block text-xs font-medium text-[var(--text-muted)]"
                     >
-                      Project or Inquiry Details
+                      Project or Role Details
                     </label>
                     <textarea
                       id="contact-message"
@@ -270,8 +272,8 @@ export function ContactSection() {
                       onChange={(e) =>
                         setFormData({ ...formData, message: e.target.value })
                       }
-                      placeholder="Tell me about what you are building, timeline, or role..."
-                      className="mt-1.5 w-full resize-none rounded-md border border-[var(--border-strong)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:bg-[var(--bg-elevated)] focus:outline-none"
+                      placeholder="Tell me about the role, architecture, or project timeline..."
+                      className="mt-1.5 w-full resize-none rounded-md border border-[var(--border-strong)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:border-[var(--accent)] focus:bg-[var(--bg-elevated)] focus:outline-none"
                     />
                   </div>
 
@@ -292,10 +294,10 @@ export function ContactSection() {
                       Delivered directly to {portfolioConfig.person.email}
                     </span>
 
-                    <MagneticButton
+                    <ActionButton
                       type="submit"
                       disabled={status === "submitting"}
-                      className="gap-2 rounded-md bg-[var(--text-primary)] px-6 py-2.5 text-xs font-semibold text-[var(--bg-primary)] hover:bg-[var(--accent)] disabled:opacity-60"
+                      className="inline-flex gap-2 rounded-md bg-[var(--text-primary)] px-6 py-2.5 text-xs font-semibold text-[var(--bg-primary)] hover:bg-[var(--accent)] disabled:opacity-60"
                     >
                       {status === "submitting" ? (
                         <>
@@ -308,7 +310,7 @@ export function ContactSection() {
                           <Send className="h-3.5 w-3.5" />
                         </>
                       )}
-                    </MagneticButton>
+                    </ActionButton>
                   </div>
                 </form>
               )}

@@ -2,7 +2,7 @@
 
 import React from "react";
 
-interface MagneticButtonProps {
+interface ActionButtonProps {
   children: React.ReactNode;
   className?: string;
   href?: string;
@@ -10,13 +10,17 @@ interface MagneticButtonProps {
   download?: boolean | string;
   target?: string;
   rel?: string;
-  strength?: number;
   ariaLabel?: string;
   type?: "button" | "submit" | "reset";
   disabled?: boolean;
 }
 
-export function MagneticButton({
+/**
+ * Clean polymorphic button/link. Intentionally avoids prepending `inline-flex`
+ * when the caller passes a responsive display class (e.g. `hidden sm:inline-flex`),
+ * preventing Tailwind v4 cascade overrides on narrow mobile screens.
+ */
+export function ActionButton({
   children,
   className = "",
   href,
@@ -27,7 +31,12 @@ export function MagneticButton({
   ariaLabel,
   type = "button",
   disabled = false,
-}: MagneticButtonProps) {
+}: ActionButtonProps) {
+  const hasExplicitDisplay = /\b(hidden|block|flex|inline-flex|inline-block|grid)\b/.test(
+    className
+  );
+  const baseClasses = `${hasExplicitDisplay ? "" : "inline-flex "}items-center justify-center transition-colors duration-200 ${className}`;
+
   if (href) {
     return (
       <a
@@ -37,7 +46,7 @@ export function MagneticButton({
         target={target}
         rel={rel}
         aria-label={ariaLabel}
-        className={`inline-flex items-center justify-center transition-colors duration-200 ${className}`}
+        className={baseClasses}
       >
         {children}
       </a>
@@ -50,7 +59,7 @@ export function MagneticButton({
       onClick={onClick}
       aria-label={ariaLabel}
       disabled={disabled}
-      className={`inline-flex items-center justify-center transition-colors duration-200 ${className}`}
+      className={baseClasses}
     >
       {children}
     </button>
