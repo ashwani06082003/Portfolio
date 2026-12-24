@@ -37,7 +37,7 @@ export function TechIcon({ name }: { name: string }) {
     );
   }
 
-  if (key.includes("asp.net mvc") || key.includes("razor")) {
+  if (key.includes("asp.net mvc") || key.includes("razor pages")) {
     return (
       <span className={iconBoxClass} aria-hidden="true">
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none">

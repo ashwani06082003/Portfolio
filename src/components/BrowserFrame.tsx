@@ -87,6 +87,7 @@ export function BrowserFrame({
         {hasImage ? (
           <>
             <Image
+              key={src}
               src={src!}
               alt={alt}
               fill
